@@ -1,0 +1,96 @@
+.hero.hero {
+  padding-block: 52px;
+  border-bottom: 1px solid var(--line);
+  gap: 48px;
+  h1 {
+    font: 500 clamp(44px, 6vw, 84px)/1.05 var(--heading-font);
+    letter-spacing: -0.06em;
+  }
+}
+.card {
+  padding: 32px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  > span {
+    font: 10px var(--mono-font);
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  h2 {
+    font: 500 clamp(26px, 3vw, 40px)/1.15 var(--heading-font);
+    letter-spacing: -0.04em;
+    margin: 24px 0 14px;
+  }
+  p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    font-size: 12px;
+  }
+}
+.body.body {
+  :global(.about-story) {
+    gap: clamp(32px, 6vw, 80px);
+    padding-block: 64px;
+    align-items: center;
+  }
+  :global(.about-story h2) {
+    font: 500 clamp(32px, 4vw, 56px)/1.12 var(--heading-font);
+    letter-spacing: -0.055em;
+  }
+  :global(.about-story p) {
+    font-size: 14px;
+    line-height: 1.95;
+    max-width: 60ch;
+  }
+  :global(.about-page-portrait) {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  :global(.about-page-portrait img) {
+    aspect-ratio: 0.95;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: 48% 30%;
+  }
+  :global(.about-interest-list) {
+    gap: 8px;
+  }
+  :global(.about-interest-list span) {
+    border-radius: 4px;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+  :global(.professional-section) {
+    border-top: 1px solid var(--line);
+    padding-block: 48px;
+  }
+  :global(.principle-card) {
+    border-radius: 8px;
+    background: var(--panel);
+  }
+}
+@media (max-width: 760px) {
+  .hero.hero {
+    padding-block: 30px;
+    gap: 28px;
+  }
+  .card {
+    padding: 24px;
+  }
+  .body.body :global(.about-story) {
+    padding-block: 36px;
+  }
+}

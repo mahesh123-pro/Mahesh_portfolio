@@ -1,0 +1,407 @@
+@keyframes education-path {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.portfolio-redesign {
+  .education-journey {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    > li {
+      min-width: 0;
+    }
+  }
+  .education-reveal {
+    height: 100%;
+  }
+  .education-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    background: var(--panel);
+    transition:
+      transform var(--effect-duration) var(--effect-ease),
+      border-color var(--effect-duration),
+      box-shadow var(--effect-duration);
+  }
+  .education-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 32px;
+    border-right: 1px solid var(--line);
+    background: linear-gradient(150deg, var(--soft-accent), transparent);
+    position: relative;
+    &::after {
+      content: "";
+      display: block;
+      margin: 0 0 0 25px;
+      flex: 1;
+      min-height: 42px;
+      width: 1px;
+      background: linear-gradient(var(--accent), transparent);
+    }
+  }
+  .education-node {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: 0 0 0 7px var(--soft-accent);
+    transition: transform var(--effect-duration) var(--effect-ease);
+  }
+  .education-index {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+    color: var(--muted);
+  }
+  .education-period {
+    font: 500 20px/1.4 var(--heading-font);
+    letter-spacing: -0.04em;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .education-record {
+    min-width: 0;
+    padding: 34px 38px;
+    position: relative;
+  }
+  .education-record-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--accent);
+    span {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+    }
+    svg {
+      flex-shrink: 0;
+    }
+  }
+  .education-record h3 {
+    font: 500 clamp(24px, 2.4vw, 35px)/1.22 var(--heading-font);
+    font-size: clamp(
+      calc(24px * var(--type-scale)),
+      2.4vw,
+      calc(35px * var(--type-scale))
+    );
+    letter-spacing: -0.045em;
+    color: var(--text);
+    margin: 24px 0 16px;
+    max-width: 30ch;
+  }
+  .education-institution {
+    color: var(--text);
+    font-size: calc(14px * var(--type-scale));
+    line-height: 1.7;
+    margin: 0 0 8px;
+  }
+  .education-course {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--accent);
+    line-height: 1.7;
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+    margin: 10px 0;
+  }
+  .education-description {
+    color: var(--muted);
+    font-size: calc(13px * var(--type-scale));
+    line-height: 1.9;
+    margin: 18px 0 28px;
+    max-width: 68ch;
+  }
+  .education-record-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--muted);
+    > span:first-child {
+      font-size: 11px;
+    }
+    > span:last-child {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 8px;
+      letter-spacing: 0.12em;
+    }
+    i {
+      width: 3px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+  }
+  .education-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--accent);
+    font-size: 12px;
+    margin-top: 24px;
+    padding-block: 10px;
+  }
+  .education-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 38px;
+    h2 {
+      margin-bottom: 0;
+    }
+    > p {
+      max-width: 33ch;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+  }
+  .education-next-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+    > div {
+      min-width: 0;
+    }
+  }
+  .education-next {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    background: var(--panel);
+    color: var(--text);
+    transition:
+      transform var(--effect-duration) var(--effect-ease),
+      border-color var(--effect-duration);
+    > svg {
+      color: var(--accent);
+    }
+    h3 {
+      font: 500 25px/1.25 var(--heading-font);
+      letter-spacing: -0.04em;
+      margin: 18px 0 12px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0 0 28px;
+    }
+  }
+  .education-next-number {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 26px;
+  }
+  .education-next-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--accent);
+    svg {
+      transition: transform var(--effect-duration);
+    }
+  }
+  .education-visual {
+    width: 100%;
+    min-height: 360px;
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    background:
+      radial-gradient(ellipse at 80% 0%, var(--soft-accent), transparent 70%),
+      var(--panel);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    color: var(--text);
+    > svg {
+      width: 100%;
+      height: 200px;
+      stroke: var(--line);
+      stroke-width: 1;
+      circle {
+        stroke: var(--accent);
+        fill: var(--panel);
+      }
+      .education-visual-path {
+        stroke: var(--accent);
+        stroke-width: 2;
+        stroke-dasharray: 260;
+        animation: education-path var(--entrance-duration, 0.65s)
+          var(--effect-ease) both;
+      }
+    }
+    > span {
+      color: var(--accent);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+    > strong {
+      font: 500 27px/1.2 var(--heading-font);
+      letter-spacing: -0.04em;
+      margin: 12px 0 20px;
+    }
+    > .education-visual-label {
+      font-size: 8px;
+      color: var(--muted);
+    }
+  }
+  .education-visual-cap {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    color: var(--accent);
+  }
+  .professional-split .education-card {
+    grid-template-columns: 1fr;
+  }
+  .professional-split .education-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 24px 30px;
+    &::after {
+      display: none;
+    }
+  }
+  .professional-split .education-period {
+    margin-left: auto;
+    font-size: 17px;
+  }
+  .education-next:focus-visible,
+  .education-more:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+  }
+  @media (hover: hover) {
+    &:not([data-motion="off"]):not([data-hover-effect="None"]) {
+      .education-card:hover,
+      .education-next:hover {
+        transform: translateY(var(--hover-lift, -4px));
+        border-color: var(--accent);
+      }
+      .education-card:hover .education-node {
+        transform: rotate(-8deg);
+      }
+      .education-next:hover .education-next-link svg {
+        transform: translate(3px, -3px);
+      }
+    }
+    &[data-hover-effect="Glow"] .education-card:hover {
+      transform: none;
+      box-shadow: 0 0 36px var(--soft-accent);
+    }
+  }
+  &[data-motion="off"]
+    :is(.education-journey, .education-next-grid, .education-visual)
+    * {
+    animation: none !important;
+    transition: none !important;
+  }
+  @media (max-width: 760px) {
+    .education-card {
+      grid-template-columns: 1fr;
+    }
+    .education-rail {
+      padding: 24px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      &::after {
+        display: none;
+      }
+    }
+    .education-period {
+      margin-left: auto;
+      font-size: 18px;
+    }
+    .education-record {
+      padding: 26px 24px;
+    }
+    .education-section-heading {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      > p {
+        max-width: 50ch;
+        margin: 0;
+      }
+    }
+    .education-next-grid {
+      grid-template-columns: 1fr;
+    }
+    .education-next {
+      padding: 26px;
+    }
+    .professional-split .education-rail {
+      padding: 24px;
+    }
+  }
+  @media (max-width: 380px) {
+    .education-index {
+      font-size: 8px;
+    }
+    .education-node {
+      width: 44px;
+      height: 44px;
+    }
+    .education-period {
+      width: 100%;
+      margin: 4px 0 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-redesign
+    :is(.education-journey, .education-next-grid, .education-visual)
+    *,
+  .portfolio-redesign .education-next:hover {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

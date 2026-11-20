@@ -1,0 +1,16 @@
+$mobile: 760px;
+$tablet: 1100px;
+@mixin label {
+  font: 400 10px/1.6 var(--mono-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@mixin focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

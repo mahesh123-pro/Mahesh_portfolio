@@ -1,0 +1,44 @@
+/* Shared editorial rhythm. Theme colors continue to come from the CMS. */
+.portfolio-redesign.portfolio-appearance {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  main { isolation: isolate; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .button { min-height: 48px; border-radius: 6px; padding: 14px 22px; font-weight: 500; letter-spacing: -.015em; }
+  .button.secondary { background: var(--panel); border-color: var(--line); }
+  .section-heading { padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+  .eyebrow { letter-spacing: .13em; }
+  .project-window-bar { padding: 14px 18px; background: var(--panel); }
+  .project-card { border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+  .project-copy { padding: clamp(22px, 3vw, 34px); }
+  .project-copy h3 { font-size: clamp(25px, 3vw, 38px); letter-spacing: -.045em; }
+  .project-copy > p { max-width: 56ch; line-height: 1.85; }
+  .project-entry-actions { padding: 14px 0 24px; }
+  .tags { gap: 7px; }
+  .tags span { border-radius: 4px; padding: 5px 9px; font-size: 10px; }
+  .filter-tabs { gap: 7px; }
+  .filter-tabs button { min-height: 44px; border-radius: 5px; }
+  .search-box { border-radius: 6px; min-height: 48px; background: var(--panel); }
+  .article-header { padding-bottom: 36px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  .article-header h1 { max-width: 18ch; font-size: clamp(38px, 5.5vw, 76px); line-height: 1.08; letter-spacing: -.055em; }
+  .article-prose { max-width: 740px; }
+  .article-prose h2 { padding-top: 18px; }
+  .article-toc { background: var(--panel); border-radius: 8px; }
+  .professional-lead { max-width: 64ch; }
+  input, textarea, select { border-radius: 6px; }
+  textarea { line-height: 1.8; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .toolkit-card, .home-social-card { border-radius: 9px; }
+}
+.admin-main { font-family: var(--font-inter), Arial, sans-serif; }
+.admin-main h1 { letter-spacing: -.045em; }
+.admin-sidebar { border-right: 1px solid var(--line); }
+@media (max-width: 600px) {
+  .portfolio-redesign.portfolio-appearance {
+    .section-heading { padding-bottom: 20px; }
+    .project-copy { padding: 22px; }
+    .article-header { padding-bottom: 26px; }
+    .button { padding-inline: 17px; }
+  }
+}

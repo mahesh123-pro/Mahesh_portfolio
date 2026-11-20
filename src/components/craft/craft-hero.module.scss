@@ -1,0 +1,401 @@
+@use "../../styles/foundation" as f;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  column-gap: clamp(36px, 5vw, 76px);
+  align-items: center;
+  padding-top: 20px;
+}
+.edition {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0 22px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+  @include f.label;
+  color: var(--muted);
+  font-size: 9px;
+  > span:last-child {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  i {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+}
+.copy {
+  min-width: 0;
+  padding: 15px 0 30px;
+  h1 {
+    font: 500 clamp(64px, 7.8vw, 114px)/0.96 var(--heading-font);
+    letter-spacing: -0.075em;
+    margin: 26px 0 24px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    span {
+      display: block;
+    }
+    b {
+      font-weight: 500;
+      color: var(--accent);
+    }
+  }
+}
+.eyebrow {
+  @include f.label;
+  color: var(--accent);
+  font-size: 9px;
+}
+.role {
+  font-size: clamp(14px, 1.45vw, 19px);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 36ch;
+}
+.statement {
+  font: 400 clamp(21px, 2.1vw, 29px)/1.35 var(--heading-font);
+  letter-spacing: -0.035em;
+  max-width: 29ch;
+  margin: 26px 0 14px;
+  color: var(--text);
+}
+.intro {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 51ch;
+  margin: 0 0 26px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  a {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 13px 20px;
+    border-radius: 6px;
+    font-size: 12px;
+    text-decoration: none;
+    transition:
+      background 0.18s,
+      transform 0.18s;
+    &:focus-visible {
+      @include f.focus;
+    }
+  }
+}
+.primary {
+  background: var(--accent);
+  color: #08090d;
+  border: 1px solid var(--accent);
+}
+:global(html[data-color-scheme="light"]) .primary {
+  color: white;
+}
+.secondary {
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  a {
+    font-size: 10px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    &:focus-visible {
+      @include f.focus;
+    }
+  }
+}
+.visual {
+  min-width: 0;
+  align-self: center;
+  position: relative;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.frameLabel {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 14px;
+  @include f.label;
+  font-size: 8px;
+  color: var(--muted);
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 0.82;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    color-mix(in srgb, var(--accent) 24%, var(--panel)),
+    var(--panel) 70%
+  );
+  img {
+    object-fit: cover;
+    object-position: 47% 25%;
+    z-index: 1;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 70px #08090d22;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+.watermark {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  font: 500 clamp(100px, 20vw, 270px)/1 var(--heading-font);
+  letter-spacing: -0.1em;
+  color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.portraitCaption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 80px 28px 24px;
+  background: linear-gradient(transparent, #08090dee);
+  color: #f5f7fa;
+  span {
+    @include f.label;
+    line-height: 1.8;
+    font-size: 8px;
+  }
+  strong {
+    font: 500 22px var(--heading-font);
+    letter-spacing: -0.04em;
+  }
+}
+.profileFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  color: var(--muted);
+  span,
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  a {
+    color: var(--text);
+  }
+}
+.bottom {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  margin-top: 38px;
+  padding: 22px 0;
+  @include f.label;
+  color: var(--muted);
+  font-size: 8px;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font: 11px var(--body-font);
+    letter-spacing: 0;
+  }
+}
+.signals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+  max-width: 470px;
+  a {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  strong {
+    display: block;
+    font: 500 28px var(--heading-font);
+    letter-spacing: -0.05em;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 7px;
+  }
+}
+@media (hover: hover) {
+  .links a:hover,
+  .profileFoot a:hover {
+    color: var(--accent);
+  }
+  .actions a:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 1100px) {
+  .hero {
+    column-gap: 36px;
+  }
+  .copy h1 {
+    font-size: clamp(65px, 9vw, 100px);
+  }
+  .portraitCaption {
+    padding-inline: 20px;
+    strong {
+      font-size: 18px;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .edition {
+    margin-bottom: 18px;
+    font-size: 7px;
+    gap: 16px;
+    > span:first-child {
+      max-width: 160px;
+    }
+  }
+  .copy {
+    padding-top: 0;
+    h1 {
+      font-size: clamp(72px, 16vw, 112px);
+      margin: 20px 0;
+    }
+  }
+  .role {
+    font-size: 15px;
+  }
+  .statement {
+    font-size: 23px;
+    max-width: 28ch;
+    margin-top: 22px;
+  }
+  .intro {
+    font-size: 13px;
+  }
+  .visual {
+    margin-top: 10px;
+  }
+  .portrait {
+    aspect-ratio: 1.03;
+    border-radius: 8px;
+  }
+  .portraitCaption strong {
+    font-size: 22px;
+  }
+  .bottom {
+    margin-top: 20px;
+    > span:nth-child(2) {
+      display: none;
+    }
+  }
+  .links {
+    gap: 16px;
+  }
+  .frameLabel {
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .copy h1 {
+    font-size: 70px;
+  }
+  .portraitCaption {
+    padding-inline: 18px;
+    span {
+      font-size: 7px;
+    }
+    strong {
+      font-size: 18px;
+    }
+  }
+  .actions a {
+    padding-inline: 15px;
+    gap: 20px;
+  }
+  .bottom {
+    font-size: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-motion="on"]) .visual {
+    animation: arrive 0.65s var(--ease-craft) both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.9;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .visual {
+    grid-row: 2;
+    margin: 0 0 28px;
+  }
+  .copy {
+    grid-row: 3;
+  }
+  .bottom {
+    grid-row: 4;
+  }
+  .portrait {
+    aspect-ratio: 1.35;
+    img {
+      object-position: 47% 30%;
+    }
+  }
+}

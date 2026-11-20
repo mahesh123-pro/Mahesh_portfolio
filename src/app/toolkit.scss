@@ -1,0 +1,402 @@
+.portfolio-redesign {
+  .toolkit-explorer {
+    --toolkit-radius: min(var(--card-radius), 24px);
+  }
+  .toolkit-overview {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 26px 0;
+    border-block: 1px solid var(--line);
+  }
+  .toolkit-overview-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-right: auto;
+    color: var(--accent);
+    > span {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+    span span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0;
+      margin-top: 8px;
+    }
+  }
+  .toolkit-stat {
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    strong {
+      font: 500 32px/1 var(--heading-font);
+      letter-spacing: -0.05em;
+      color: var(--text);
+    }
+    span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+  }
+  .toolkit-explore-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--accent);
+    font-size: 12px;
+    padding-left: 12px;
+  }
+  .toolkit-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .toolkit-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    button {
+      cursor: pointer;
+      min-height: 42px;
+      padding: 10px 15px;
+      font: 11px var(--body-font);
+      border-radius: 100px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: transparent;
+      transition:
+        border-color var(--effect-duration),
+        box-shadow var(--effect-duration);
+      span {
+        margin-left: 8px;
+      }
+      &[aria-pressed="true"] {
+        color: var(--accent);
+        background: var(--soft-accent);
+        border-color: var(--accent);
+      }
+    }
+  }
+  .toolkit-search {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--muted);
+    &:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      color: var(--text);
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      font: 13px var(--body-font);
+      outline: none;
+      box-shadow: none;
+    }
+    input::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+  }
+  .toolkit-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 22px 0;
+    p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+    > span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+  }
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .toolkit-reveal {
+    min-width: 0;
+  }
+  .toolkit-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--toolkit-radius);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 4%, var(--panel)),
+      var(--panel) 65%
+    );
+    transition:
+      transform var(--effect-duration) var(--effect-ease),
+      border-color var(--effect-duration),
+      box-shadow var(--effect-duration);
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -70px;
+      right: -70px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      box-shadow:
+        0 0 0 28px color-mix(in srgb, var(--line) 25%, transparent),
+        0 0 0 56px color-mix(in srgb, var(--line) 12%, transparent);
+      pointer-events: none;
+      transition: transform var(--effect-duration) var(--effect-ease);
+    }
+    h3 {
+      font: 500 calc(27px * var(--type-scale))/1.2 var(--heading-font);
+      letter-spacing: -0.045em;
+      color: var(--text);
+      margin: 26px 0 12px;
+    }
+  }
+  .toolkit-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .toolkit-symbol {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    border-radius: 16px;
+    background: var(--soft-accent);
+    color: var(--accent);
+    transition: transform var(--effect-duration) var(--effect-ease);
+  }
+  .toolkit-index {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+    color: var(--muted);
+  }
+  .toolkit-description {
+    font-size: calc(12px * var(--type-scale));
+    color: var(--muted);
+    line-height: 1.85;
+    margin: 0 0 24px;
+    max-width: 48ch;
+  }
+  .toolkit-technologies {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    li {
+      min-width: 0;
+    }
+    button {
+      width: 100%;
+      min-height: 52px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font: 12px var(--body-font);
+      transition:
+        transform var(--effect-duration) var(--effect-ease),
+        border-color var(--effect-duration);
+      > span:nth-child(2) {
+        overflow-wrap: anywhere;
+      }
+      > svg {
+        flex-shrink: 0;
+        margin-left: auto;
+        color: var(--muted);
+        transition: transform var(--effect-duration);
+      }
+      &[aria-expanded="true"] {
+        border-color: var(--accent);
+        background: var(--soft-accent);
+        > svg {
+          transform: rotate(45deg);
+          color: var(--accent);
+        }
+      }
+    }
+  }
+  .toolkit-monogram {
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--accent);
+    font: 500 10px var(--heading-font);
+    background: var(--soft-accent);
+  }
+  .toolkit-detail {
+    border-left: 2px solid var(--accent);
+    margin: 20px 0;
+    padding: 2px 0 2px 14px;
+    min-height: 62px;
+    strong {
+      color: var(--text);
+      font-size: 12px;
+    }
+    p {
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin: 4px 0;
+    }
+  }
+  .toolkit-card-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    > span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 11px;
+      svg {
+        transition: transform var(--effect-duration);
+      }
+    }
+  }
+  .toolkit-explorer :is(button, a):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  @media (hover: hover) {
+    &:not([data-motion="off"]):not([data-hover-effect="None"]) {
+      .toolkit-card:hover {
+        border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+        transform: translateY(var(--hover-lift, -4px));
+        box-shadow: 0 16px 44px -26px
+          color-mix(in srgb, var(--accent) 35%, transparent);
+      }
+      .toolkit-card:hover::before {
+        transform: scale(1.12);
+      }
+      .toolkit-card:hover .toolkit-symbol {
+        transform: rotate(-7deg);
+      }
+      .toolkit-technologies button:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+      .toolkit-card-bottom a:hover svg {
+        transform: translate(3px, -3px);
+      }
+    }
+    .toolkit-categories button:hover {
+      border-color: var(--accent);
+    }
+  }
+  &[data-motion="off"] .toolkit-explorer * {
+    animation: none !important;
+    transition: none !important;
+  }
+  @media (max-width: 900px) {
+    .toolkit-overview {
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .toolkit-explore-link {
+      width: 100%;
+      padding: 0;
+    }
+    .toolkit-card {
+      padding: 24px;
+    }
+  }
+  @media (max-width: 640px) {
+    .toolkit-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .toolkit-overview-title {
+      width: 100%;
+    }
+    .toolkit-stat {
+      border-left: 0;
+      padding: 0;
+      margin-right: 20px;
+    }
+    .toolkit-results > span {
+      display: none;
+    }
+    .toolkit-card {
+      padding: 22px;
+    }
+    .toolkit-card h3 {
+      font-size: calc(25px * var(--type-scale));
+    }
+    .toolkit-technologies button {
+      padding: 8px;
+      gap: 7px;
+      font-size: 11px;
+    }
+    .toolkit-monogram {
+      flex-basis: 24px;
+      height: 24px;
+    }
+    .toolkit-categories button {
+      font-size: 10px;
+      padding: 9px 12px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-redesign .toolkit-explorer *,
+  .portfolio-redesign .toolkit-explorer *::before {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

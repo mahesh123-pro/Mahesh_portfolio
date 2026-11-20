@@ -1,0 +1,39 @@
+.portfolio-appearance {
+  --body-font: "Inter Variable", Arial, sans-serif;
+  --heading-font: "Space Grotesk Variable", Arial, sans-serif;
+  --type-scale: 1;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: calc(15px * var(--type-scale));
+  min-height: 100vh;
+}
+.portfolio-appearance h1, .portfolio-appearance h2, .portfolio-appearance h3,
+.portfolio-appearance .brand, .portfolio-appearance .footer-wordmark {
+  font-family: var(--heading-font);
+}
+[data-website-theme="Slate"] { --bg: #151e2e; --panel: #1d293c; --line: #38465d; }
+[data-website-theme="Plum"] { --bg: #1a1024; --panel: #261832; --line: #493357; }
+[data-website-theme="Forest"] { --bg: #0b1b16; --panel: #13291f; --line: #2b493c; }
+[data-accent="rose"] { --accent: #ffadc8; --accent-bright: #f472a4; }
+[data-accent="amber"] { --accent: #f5d18b; --accent-bright: #fbbf24; }
+[data-body-font="Space Grotesk"] { --body-font: "Space Grotesk Variable", Arial, sans-serif; }
+[data-body-font="System"] { --body-font: system-ui, sans-serif; }
+[data-body-font="Georgia"] { --body-font: Georgia, serif; }
+[data-body-font="Monospace"] { --body-font: Consolas, monospace; }
+[data-heading-font="Inter"] { --heading-font: "Inter Variable", Arial, sans-serif; }
+[data-heading-font="System"] { --heading-font: system-ui, sans-serif; }
+[data-heading-font="Georgia"] { --heading-font: Georgia, serif; }
+[data-heading-font="Monospace"] { --heading-font: Consolas, monospace; }
+[data-font-size="Small"] { --type-scale: .9; }
+[data-font-size="Large"] { --type-scale: 1.15; }
+[data-font-size="Extra large"] { --type-scale: 1.3; }
+[data-content-width="Compact"] .shell { width: min(1050px, calc(100% - 48px)); }
+[data-content-width="Wide"] .shell { width: min(1600px, calc(100% - 48px)); }
+[data-corners="Sharp"] { --card-radius: 0px; }
+[data-corners="Soft"] { --card-radius: 8px; }
+[data-corners="Rounded"] { --card-radius: 24px; }
+.portfolio-appearance .project-card, .portfolio-appearance .skill-card,
+.portfolio-appearance .contact-form, .portfolio-appearance .timeline-card {
+  border-radius: var(--card-radius);
+}

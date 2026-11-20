@@ -1,0 +1,161 @@
+:root {
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --content-max: 1280px;
+  --reading-max: 65ch;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --duration-quick: 180ms;
+  --duration-reveal: 500ms;
+  --ease-craft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --z-header: 60;
+  --z-overlay: 80;
+  --mono-font: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+html[data-color-scheme="dark"] {
+  color-scheme: dark;
+  --bg: #08090d;
+  --text: #f5f7fa;
+}
+html[data-color-scheme="light"] {
+  color-scheme: light;
+  --bg: #fafafc;
+  --text: #151821;
+}
+.portfolio-redesign {
+  --body-font: var(--font-inter), Arial, sans-serif;
+  --heading-font: var(--font-display), Arial, sans-serif;
+  --card-radius: 12px;
+  --bg: #08090d;
+  --panel: #101218;
+  --elevated: #171a22;
+  --text: #f5f7fa;
+  --muted: #a1a8b8;
+  --line: #292d39;
+  --accent: #8b9dff;
+  --accent-bright: #a7b4ff;
+  --mint: #67e8d5;
+  --soft-accent: color-mix(in srgb, var(--accent) 9%, transparent);
+  color-scheme: dark;
+}
+html[data-color-scheme="dark"] .portfolio-redesign {
+  --bg: #08090d;
+  --panel: #101218;
+  --elevated: #171a22;
+  --text: #f5f7fa;
+  --muted: #a1a8b8;
+  --line: #292d39;
+  --accent: #8b9dff;
+  --accent-bright: #a7b4ff;
+  --mint: #67e8d5;
+  color-scheme: dark;
+}
+html[data-color-scheme="light"] .portfolio-redesign {
+  --bg: #fafafc;
+  --panel: #fff;
+  --elevated: #f0f1f7;
+  --text: #151821;
+  --muted: #596171;
+  --line: #d5d8e3;
+  --accent: #4055c7;
+  --accent-bright: #4053c0;
+  --mint: #087c6b;
+  color-scheme: light;
+}
+html .portfolio-redesign[data-accent="cyan"] {
+  --accent: #79e2ed;
+}
+html[data-color-scheme="light"] .portfolio-redesign[data-accent="cyan"] {
+  --accent: #076b88;
+}
+html .portfolio-redesign[data-accent="mint"] {
+  --accent: #67e8d5;
+}
+html[data-color-scheme="light"] .portfolio-redesign[data-accent="mint"] {
+  --accent: #087c6b;
+}
+.portfolio-redesign[data-body-font="System"] {
+  --body-font: system-ui, sans-serif;
+}
+.portfolio-redesign[data-heading-font="System"] {
+  --heading-font: system-ui, sans-serif;
+}
+.portfolio-redesign[data-body-font="Georgia"] {
+  --body-font: Georgia, serif;
+}
+.portfolio-redesign[data-heading-font="Georgia"] {
+  --heading-font: Georgia, serif;
+}
+.portfolio-redesign[data-body-font="Space Grotesk"] {
+  --body-font: var(--font-display), sans-serif;
+}
+.portfolio-redesign[data-heading-font="Inter"] {
+  --heading-font: var(--font-inter), sans-serif;
+}
+.portfolio-redesign[data-body-font="Monospace"] {
+  --body-font: var(--mono-font);
+}
+.portfolio-redesign[data-heading-font="Monospace"] {
+  --heading-font: var(--mono-font);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), Arial, sans-serif !important;
+}
+::selection {
+  background: #8b9dff;
+  color: #08090d;
+}
+
+html[data-color-scheme="dark"] .portfolio-redesign[data-website-theme="Slate"] {
+  --bg: #10151f;
+  --panel: #182131;
+  --elevated: #1e2c41;
+}
+html[data-color-scheme="dark"] .portfolio-redesign[data-website-theme="Plum"] {
+  --bg: #160f1d;
+  --panel: #22182c;
+  --elevated: #2a2037;
+}
+html[data-color-scheme="dark"]
+  .portfolio-redesign[data-website-theme="Forest"] {
+  --bg: #0a1511;
+  --panel: #12231b;
+  --elevated: #1b3027;
+}
+html .portfolio-redesign[data-accent="rose"] {
+  --accent: #ffadc8;
+}
+html .portfolio-redesign[data-accent="amber"] {
+  --accent: #f5d18b;
+}
+html[data-color-scheme="light"] .portfolio-redesign[data-accent="rose"] {
+  --accent: #b42562;
+}
+html[data-color-scheme="light"] .portfolio-redesign[data-accent="amber"] {
+  --accent: #885500;
+}
+.portfolio-redesign[data-button-style="Pill"] {
+  --button-radius: 100px;
+}
+.portfolio-redesign[data-button-style="Square"] {
+  --button-radius: 0px;
+}
+
+/* The CMS has its own established dark controls; public theme preference must not recolor them. */
+body:has(.admin-layout),
+body:has(.login-page) {
+  --bg: #08090d;
+  --panel: #101218;
+  --text: #f5f7fa;
+  --muted: #a1a8b8;
+  --line: #292d39;
+  --accent: #8b9dff;
+  --accent-bright: #a7b4ff;
+  color-scheme: dark;
+}

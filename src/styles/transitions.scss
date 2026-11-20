@@ -1,0 +1,122 @@
+/* Native cross-document transitions preserve standard links and browser history. */
+@keyframes craft-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.996);
+  }
+}
+@keyframes craft-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.portfolio-appearance[data-motion="on"]) {
+    &::view-transition-old(root) {
+      animation: craft-page-out 180ms ease-out both;
+    }
+    &::view-transition-new(root) {
+      animation: craft-page-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    &::view-transition-group(*) {
+      animation-duration: 420ms;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    &::view-transition-group(portfolio-header) {
+      animation: none;
+    }
+    &::view-transition-old(portfolio-header) {
+      animation: none;
+      opacity: 0;
+    }
+    &::view-transition-new(portfolio-header) {
+      animation: none;
+    }
+    &::view-transition {
+      pointer-events: none;
+    }
+  }
+  .portfolio-appearance[data-motion="on"] {
+    [data-portfolio-header] {
+      view-transition-name: portfolio-header;
+    }
+    .case-browser img {
+      view-transition-class: project-preview;
+    }
+    .project-art img {
+      view-transition-class: project-preview;
+    }
+    :is(.project-entry-actions a, .directory-links a, .case-back) svg {
+      transition: transform var(--effect-duration)
+        cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    :is(.button, .connection-option, .home-social-card) {
+      transition:
+        transform var(--effect-duration) var(--ease-craft),
+        border-color var(--effect-duration),
+        background-color var(--effect-duration);
+    }
+    :is(.button, .connection-option, .home-social-card) svg {
+      transition: transform var(--effect-duration) var(--ease-craft);
+    }
+  }
+  /* Snapshot geometry supplies the image movement; avoid cross-fade ghosting. */
+  ::view-transition-old(.project-preview) {
+    animation: none;
+  }
+  ::view-transition-new(.project-preview) {
+    animation: none;
+  }
+  ::view-transition-image-pair(.project-preview) {
+    isolation: auto;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-appearance[data-motion="on"] {
+    :is(.project-entry-actions a, .directory-links a):hover svg {
+      transform: translate(3px, -3px);
+    }
+    .case-back:hover svg {
+      transform: translateX(-4px);
+    }
+    &:not([data-button-effect="None"]) .button:hover svg {
+      transform: translate(2px, -2px);
+    }
+    .home-social-card:hover {
+      transform: translateY(-3px);
+    }
+    .home-social-card:hover svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+/* Both browser and CMS preferences apply to shared snapshots as well as CSS motion. */
+html:has(.portfolio-appearance[data-motion="off"]),
+html:has(.admin-layout),
+html:has(.login-page) {
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    animation: none !important;
+  }
+  [style*="view-transition-name"],
+  [data-portfolio-header] {
+    view-transition-name: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .portfolio-appearance [style*="view-transition-name"],
+  [data-portfolio-header] {
+    view-transition-name: none !important;
+  }
+}

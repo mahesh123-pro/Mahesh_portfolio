@@ -1,0 +1,136 @@
+@use "../../styles/foundation" as f;
+.home.home {
+  :global(.portfolio-directory) {
+    padding-block: 44px 52px;
+    border-bottom: 1px solid var(--line);
+  }
+  :global(.portfolio-directory > div) {
+    display: grid;
+    grid-template-columns: 0.8fr 1.7fr;
+    gap: 64px;
+    align-items: start;
+  }
+  :global(.directory-heading h2) {
+    font: 500 clamp(26px, 3vw, 40px)/1.12 var(--heading-font);
+    letter-spacing: -0.05em;
+    margin: 16px 0;
+  }
+  :global(.directory-heading p) {
+    font-size: 12px;
+    max-width: 34ch;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  :global(.directory-links) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 22px;
+  }
+  :global(.directory-links a) {
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+  }
+  :global(.directory-links a strong) {
+    font-size: 11px;
+    font-weight: 500;
+    flex: 1;
+  }
+  :global(.directory-links a > span) {
+    font: 8px var(--mono-font);
+    color: var(--muted);
+  }
+  :global(.directory-links a svg) {
+    width: 13px;
+    color: var(--muted);
+  }
+  :global(.section) {
+    padding-block: clamp(68px, 8vw, 116px);
+  }
+  :global(.section-heading) {
+    margin-bottom: 42px;
+    gap: 32px;
+  }
+  :global(.section-heading h2) {
+    font: 500 clamp(36px, 4.7vw, 66px)/1.08 var(--heading-font);
+    letter-spacing: -0.06em;
+    max-width: 18ch;
+  }
+  :global(.section-heading > p) {
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 40ch;
+  }
+  :global(.project-collection-heading) {
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+    margin-block: 32px;
+  }
+  :global(.project-collection-heading h3) {
+    font: 500 clamp(23px, 2.8vw, 34px)/1.2 var(--heading-font);
+    letter-spacing: -0.04em;
+  }
+  :global(.about-grid) {
+    gap: clamp(28px, 5vw, 72px);
+  }
+  :global(.about-portrait) {
+    border-radius: 8px;
+  }
+  :global(.about-copy h3) {
+    font: 500 clamp(24px, 2.7vw, 36px)/1.25 var(--heading-font);
+    letter-spacing: -0.04em;
+  }
+  :global(.resume-section) {
+    border-block: 1px solid var(--line);
+    background: var(--soft-accent);
+    border-radius: 0;
+    margin-block: 40px;
+    padding: 34px;
+  }
+  :global(#contact) {
+    border-top: 1px solid var(--line);
+  }
+  :global(#contact .section-heading h2) {
+    max-width: 15ch;
+  }
+}
+@media (max-width: 1000px) {
+  .home.home {
+    :global(.portfolio-directory > div) {
+      gap: 30px;
+      grid-template-columns: 1fr 1.7fr;
+    }
+    :global(.directory-links) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+@media (max-width: 760px) {
+  .home.home {
+    :global(.portfolio-directory) {
+      padding-block: 32px;
+    }
+    :global(.portfolio-directory > div) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    :global(.directory-links) {
+      gap: 0 22px;
+    }
+    :global(.section-heading) {
+      margin-bottom: 28px;
+    }
+    :global(.section-heading h2) {
+      font-size: 38px;
+    }
+    :global(.resume-section) {
+      padding: 24px;
+    }
+  }
+}

@@ -1,0 +1,189 @@
+@use "../styles/foundation" as f;
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin-top: 28px;
+  a {
+    display: flex;
+    gap: 14px;
+    align-items: start;
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+    > svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    strong {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      display: block;
+    }
+    span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    &:hover {
+      border-color: var(--accent);
+    }
+    &:focus-visible {
+      @include f.focus;
+    }
+  }
+}
+.page {
+  padding-block: 64px 100px;
+  min-height: 70vh;
+  h1 {
+    font-size: clamp(44px, 7vw, 80px);
+    line-height: 1.07;
+    letter-spacing: -0.055em;
+    margin: 18px 0 25px;
+    max-width: 16ch;
+  }
+  .lead {
+    max-width: 60ch;
+    font-size: 16px;
+    line-height: 1.85;
+    margin-bottom: 32px;
+  }
+}
+.layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 70px;
+  align-items: start;
+}
+.details {
+  p {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  h2 {
+    font-size: 22px;
+    margin-top: 30px;
+    letter-spacing: -0.03em;
+  }
+  a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+  }
+  .facts {
+    padding-top: 24px;
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+}
+.form.form {
+  border: 1px solid var(--line);
+  padding: 30px;
+  background: var(--panel);
+  border-radius: 10px;
+  label {
+    color: var(--text);
+    font-size: 13px;
+    display: block;
+    margin-bottom: 20px;
+  }
+  input,
+  select,
+  textarea {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 5px;
+    margin-top: 10px;
+    padding: 12px;
+    min-height: 46px;
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 14px;
+  }
+  textarea {
+    min-height: 150px;
+  }
+  .hint {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  a {
+    color: var(--accent);
+  }
+  button {
+    min-height: 48px;
+  }
+  :is(input, textarea, select, button, a):focus-visible {
+    @include f.focus;
+  }
+}
+.success {
+  border: 1px solid var(--line);
+  padding: 36px;
+  border-radius: 10px;
+  h2 {
+    font-size: 28px;
+  }
+  p {
+    line-height: 1.9;
+    margin: 16px 0 25px;
+  }
+}
+.privacy {
+  max-width: 760px;
+  h2 {
+    font-size: 25px;
+    margin: 35px 0 18px;
+  }
+  p,
+  li {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  ul {
+    padding-left: 22px;
+  }
+  a {
+    color: var(--accent);
+  }
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    padding-block: 45px 64px;
+  }
+  .form.form {
+    padding: 22px;
+  }
+  .form :global(.form-two) {
+    grid-template-columns: 1fr;
+  }
+  .page h1 {
+    font-size: 44px;
+  }
+  .lead {
+    font-size: 14px !important;
+  }
+}
+
+.page p a,
+.privacy li a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mongodb"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  name String
+  email String @unique
+  emailVerified Boolean @default(false)
+  image String?
+  role String @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions Session[]
+  accounts Account[]
+  @@map("AdminUser")
+}
+model Session {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  expiresAt DateTime
+  token String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId String @db.ObjectId
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+model Account {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  accountId String
+  providerId String
+  userId String @db.ObjectId
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken String?
+  refreshToken String?
+  idToken String?
+  accessTokenExpiresAt DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope String?
+  password String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+model Verification {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  identifier String
+  value String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([identifier])
+}
+// Typed payloads are validated by the shared discriminated CMS registry.
+// A single collection gives every module identical draft, revision and publishing semantics.
+model ContentEntry {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  kind String
+  slug String
+  title String
+  status String @default("draft")
+  order Int @default(0)
+  featured Boolean @default(false)
+  categorySlug String @default("")
+  data Json
+  assetIds String[] @db.ObjectId
+  revision Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([kind, slug])
+  @@index([kind, status, order])
+  @@index([assetIds])
+  @@index([kind, categorySlug])
+}
+model ContentRevision {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  entryId String @db.ObjectId
+  snapshot Json
+  assetIds String[] @db.ObjectId
+  createdAt DateTime @default(now())
+  @@index([entryId, createdAt])
+}
+model MediaAsset {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  key String @unique
+  filename String
+  alt String
+  mime String
+  size Int
+  width Int?
+  height Int?
+  lock Int @default(0)
+  createdAt DateTime @default(now())
+}
+model Resume {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  assetId String @db.ObjectId
+  label String
+  version Int @unique
+  downloads Int @default(0)
+  createdAt DateTime @default(now())
+}
+model SiteState {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  key String @unique
+  activeResumeId String? @db.ObjectId
+  resumeSequence Int @default(0)
+}
+model ContactSubmission {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  name String
+  email String
+  subject String
+  message String
+  status String @default("new")
+  kind String?
+  category String?
+  projectType String?
+  budget String?
+  timeline String?
+  preferredTime String?
+  timeZone String?
+  notes String?
+  followUpAt DateTime?
+  reminderSentAt DateTime?
+  notificationStatus String?
+  notificationError String?
+  notificationAttemptAt DateTime?
+  notifiedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([status, createdAt])
+  @@index([followUpAt])
+}
+model AnalyticsDaily {
+  id String @id @map("_id")
+  day String
+  path String
+  event String
+  count Int @default(0)
+  expiresAt DateTime
+  @@index([day])
+  @@index([expiresAt])
+}
+model AuditLog {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  actorId String @db.ObjectId
+  action String
+  target String
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
+model RateBucket {
+  id String @id @map("_id")
+  count Int @default(0)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
