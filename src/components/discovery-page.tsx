@@ -16,7 +16,7 @@ import {
   PenTool,
   Rocket,
   Check,
-} from "lucide-react";
+} from "@/components/icons";
 import { type Entry, text, list } from "@/lib/entry-data";
 import { projectImage } from "@/lib/project-presentation";
 import { Reveal } from "./motion-system";

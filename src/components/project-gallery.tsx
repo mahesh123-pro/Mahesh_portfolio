@@ -3,7 +3,13 @@ import styles from "./craft/project-gallery.module.scss";
 import { useEffect, useMemo, useState } from "react";
 import { PageLink as Link } from "./page-link";
 import Image from "next/image";
-import { ArrowUpRight, Search, Grid2X2, List } from "lucide-react";
+import {
+  ArrowUpRight,
+  MagnifyingGlass as Search,
+  SquaresFour as Grid2X2,
+  List,
+  CaretDown,
+} from "@phosphor-icons/react";
 import { projectImage } from "@/lib/project-presentation";
 import { Reveal } from "./motion-system";
 import { type Entry, text, list } from "@/lib/entry-data";
@@ -12,10 +18,14 @@ export function ProjectGallery({
   projects,
   preview = false,
   initialLimit = 6,
+  compact = false,
+  collectionLabel,
 }: {
   projects: Entry[];
   preview?: boolean;
   initialLimit?: number;
+  compact?: boolean;
+  collectionLabel?: string;
 }) {
   const [category, setCategory] = useState("All work");
   const [search, setSearch] = useState("");
@@ -49,10 +59,14 @@ export function ProjectGallery({
     }
     setReady(true);
   }, [preview, projects]);
-  const categories = [
-    "All work",
-    ...new Set(projects.map((p) => text(p.data, "category")).filter(Boolean)),
-  ];
+  const categories = compact
+    ? ["All work", "Personal projects", "Client work"]
+    : [
+        "All work",
+        ...new Set(
+          projects.map((p) => text(p.data, "category")).filter(Boolean),
+        ),
+      ];
   const filtered = useMemo(
     () =>
       projects
@@ -60,6 +74,12 @@ export function ProjectGallery({
           (p) =>
             (!savedOnly || saved.includes(p.slug)) &&
             (category === "All work" ||
+              (compact &&
+                category === "Personal projects" &&
+                !["Client", "Business"].includes(text(p.data, "workType"))) ||
+              (compact &&
+                category === "Client work" &&
+                ["Client", "Business"].includes(text(p.data, "workType"))) ||
               text(p.data, "category") === category) &&
             `${p.title} ${text(p.data, "description")} ${list(p.data, "technologies").join(" ")}`
               .toLowerCase()
@@ -73,127 +93,161 @@ export function ProjectGallery({
                 (Date.parse(text(a.data, "checkedAt")) || 0)
               : 0,
         ),
-    [projects, category, search, savedOnly, saved, sort],
+    [projects, category, search, savedOnly, saved, sort, compact],
   );
   return (
-    <div className={styles.gallery}>
+    <div className={styles.gallery} data-compact={compact || undefined}>
       <div className="gallery-toolbar">
-        <div className="filter-tabs" role="group" aria-label="Filter projects">
-          {categories.map((c) => (
-            <button
-              aria-pressed={category === c}
-              className={c === category ? "active" : ""}
-              key={c}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+        {collectionLabel ? (
+          <span className="caption-1 gallery-collection-count" role="status">
+            {filtered.length} {filtered.length === 1 ? "project" : "projects"}{" "}
+            in this collection
+          </span>
+        ) : !compact && categories.length > 5 ? (
+          <label className="gallery-category-control">
+            <span className="caption-1">Project category</span>
+            <span className="gallery-select-wrap">
+              <select
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+              >
+                {categories.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+              <CaretDown size={16} aria-hidden="true" />
+            </span>
+          </label>
+        ) : (
+          <div
+            className="filter-tabs"
+            role="group"
+            aria-label="Filter projects"
+          >
+            {categories.map((c) => (
+              <button
+                aria-pressed={category === c}
+                className={c === category ? "active" : ""}
+                key={c}
+                onClick={() => setCategory(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        )}
         <label className="search-box">
           <Search size={16} />
-          <span className="sr-only">Search projects</span>
+          <span className="sr-only">
+            {collectionLabel ? `Search ${collectionLabel}` : "Search projects"}
+          </span>
           <input
             disabled={!ready}
-            placeholder="Find a project"
+            placeholder={
+              collectionLabel ? `Search ${collectionLabel}` : "Find a project"
+            }
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </label>
       </div>
-      <div className="gallery-summary">
-        <label>
-          Sort projects
-          <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="curated">Curated order</option>
-            <option value="az">Name A–Z</option>
-            <option value="checked">Recently checked</option>
-          </select>
-        </label>
-        {shareable && (
-          <button
-            className="button secondary"
-            onClick={async () => {
-              const url = new URL(location.pathname, location.origin);
-              if (search) url.searchParams.set("q", search.slice(0, 120));
-              if (category !== "All work")
-                url.searchParams.set("category", category);
-              if (sort !== "curated") url.searchParams.set("sort", sort);
-              if (view !== "grid") url.searchParams.set("view", view);
-              try {
-                await navigator.clipboard.writeText(url.toString());
-                setShareStatus(
-                  "Filtered project link copied. Saved-only choices stay in this browser.",
-                );
-              } catch {
-                setShareStatus(`Copy this link: ${url.toString()}`);
-              }
-            }}
-          >
-            Share this view
-          </button>
-        )}
-        {(search ||
-          category !== "All work" ||
-          savedOnly ||
-          sort !== "curated") && (
-          <button
-            className="button secondary"
-            onClick={() => {
-              setSearch("");
-              setCategory("All work");
-              setSavedOnly(false);
-              setSort("curated");
-              setShareStatus("");
-            }}
-          >
-            Reset filters
-          </button>
-        )}
-        {!preview && (
-          <a className="button secondary" href="/compare">
-            Compare projects
-          </a>
-        )}
-        {!preview && (
-          <a className="button secondary" href="/saved">
-            Open saved collection
-          </a>
-        )}
-        {!preview && (
-          <button
-            className="button secondary"
-            aria-pressed={savedOnly}
-            onClick={() => setSavedOnly(!savedOnly)}
-          >
-            {savedOnly ? "Showing saved projects" : "Saved projects"}
-          </button>
-        )}
-        <span role="status" aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? "project" : "projects"}
-          {category !== "All work"
-            ? ` / ${category}`
-            : " / selected explorations"}
-        </span>
-        <div className="view-toggle" role="group" aria-label="Project layout">
-          <button
-            aria-label="Grid view"
-            aria-pressed={view === "grid"}
-            onClick={() => setView("grid")}
-          >
-            <Grid2X2 size={16} />
-          </button>
-          <button
-            aria-label="List view"
-            aria-pressed={view === "list"}
-            onClick={() => setView("list")}
-          >
-            <List size={17} />
-          </button>
+      {!compact && (
+        <div className="gallery-summary">
+          <label>
+            Sort projects
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="curated">Curated order</option>
+              <option value="az">Name A–Z</option>
+              <option value="checked">Recently checked</option>
+            </select>
+          </label>
+          {shareable && (
+            <button
+              className="button secondary"
+              onClick={async () => {
+                const url = new URL(location.pathname, location.origin);
+                if (search) url.searchParams.set("q", search.slice(0, 120));
+                if (category !== "All work")
+                  url.searchParams.set("category", category);
+                if (sort !== "curated") url.searchParams.set("sort", sort);
+                if (view !== "grid") url.searchParams.set("view", view);
+                try {
+                  await navigator.clipboard.writeText(url.toString());
+                  setShareStatus(
+                    "Filtered project link copied. Saved-only choices stay in this browser.",
+                  );
+                } catch {
+                  setShareStatus(`Copy this link: ${url.toString()}`);
+                }
+              }}
+            >
+              Share this view
+            </button>
+          )}
+          {(search ||
+            category !== "All work" ||
+            savedOnly ||
+            sort !== "curated") && (
+            <button
+              className="button secondary"
+              onClick={() => {
+                setSearch("");
+                setCategory("All work");
+                setSavedOnly(false);
+                setSort("curated");
+                setShareStatus("");
+              }}
+            >
+              Reset filters
+            </button>
+          )}
+          {!preview && (
+            <a className="button secondary" href="/compare">
+              Compare projects
+            </a>
+          )}
+          {!preview && (
+            <a className="button secondary" href="/saved">
+              Open saved collection
+            </a>
+          )}
+          {!preview && (
+            <button
+              className="button secondary"
+              aria-pressed={savedOnly}
+              onClick={() => setSavedOnly(!savedOnly)}
+            >
+              {savedOnly ? "Showing saved projects" : "Saved projects"}
+            </button>
+          )}
+          <span role="status" aria-live="polite">
+            {filtered.length} {filtered.length === 1 ? "project" : "projects"}
+            {category !== "All work"
+              ? ` / ${category}`
+              : " / selected explorations"}
+          </span>
+          <div className="view-toggle" role="group" aria-label="Project layout">
+            <button
+              aria-label="Grid view"
+              aria-pressed={view === "grid"}
+              onClick={() => setView("grid")}
+            >
+              <Grid2X2 size={16} />
+            </button>
+            <button
+              aria-label="List view"
+              aria-pressed={view === "list"}
+              onClick={() => setView("list")}
+            >
+              <List size={17} />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
       {shareStatus && (
-        <p role="status" style={{ overflowWrap: "anywhere", fontSize: 12 }}>
+        <p role="status" className="caption-2 gallery-share-status">
           {shareStatus}
         </p>
       )}
@@ -269,21 +323,24 @@ export function ProjectGallery({
                     PROJECT / {String(i + 1).padStart(2, "0")}
                   </span>
                   {p.featured && <span className="featured-tag">Featured</span>}
-                  <span className="project-open">
-                    <ArrowUpRight size={22} />
+                  <span className="project-open caption-3">
+                    View project
+                    <ArrowUpRight size={20} />
                   </span>
                 </div>
                 <div className="project-copy">
                   <div className="project-meta">
-                    <span>{text(p.data, "category") || "Project"}</span>
+                    <span className="caption-3">
+                      {text(p.data, "category") || "Project"}
+                    </span>
                     <span>
                       {text(p.data, "liveUrl")
                         ? text(p.data, "projectStatus") || "PUBLIC PREVIEW"
                         : text(p.data, "projectStatus")}
                     </span>
                   </div>
-                  <h3>{p.title}</h3>
-                  <p>{text(p.data, "description")}</p>
+                  <h3 className="heading-4">{p.title}</h3>
+                  <p className="body-3">{text(p.data, "description")}</p>
                   <div className="tags">
                     {list(p.data, "technologies")
                       .slice(0, 5)
@@ -319,6 +376,11 @@ export function ProjectGallery({
           </Reveal>
         ))}
       </div>
+      {compact && !collectionLabel && (
+        <p className="sr-only" role="status">
+          {filtered.length} projects
+        </p>
+      )}
       {!expanded && filtered.length > initialLimit && (
         <div className="project-load-more">
           <button

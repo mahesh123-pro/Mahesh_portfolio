@@ -10,10 +10,10 @@ import { type EntryData, text } from "@/lib/entry-data";
 const defaults = {
   disabled: false,
   effect: "Slide up",
-  duration: 0.55,
+  duration: 0.7,
   easing: "easeOut" as "easeOut" | "easeInOut" | "linear",
   repeat: false,
-  distance: 18,
+  distance: 32,
 };
 const MotionPreferences = createContext(defaults);
 export const useMotionPreferences = () => useContext(MotionPreferences);
@@ -40,20 +40,20 @@ export function MotionProvider({
         disabled: disabled || deviceReduced || data?.enabled === "Off",
         effect: text(data, "revealEffect") || "Slide up",
         duration:
-          data?.speed === "Fast" ? 0.25 : data?.speed === "Slow" ? 0.9 : 0.55,
+          data?.speed === "Fast" ? 0.6 : data?.speed === "Slow" ? 0.8 : 0.7,
         easing:
           data?.easing === "Linear"
             ? "linear"
             : data?.easing === "Smooth"
               ? "easeInOut"
               : "easeOut",
-        repeat: data?.replay === "Every visit",
+        repeat: false,
         distance:
           data?.distance === "Subtle"
             ? 8
             : data?.distance === "Expressive"
               ? 32
-              : 18,
+              : 32,
       }}
     >
       {children}

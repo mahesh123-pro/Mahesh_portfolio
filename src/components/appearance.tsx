@@ -23,13 +23,13 @@ export function Appearance({
   return (
     <MotionProvider data={animations} disabled={disabled}>
       <div
-        className={`portfolio-appearance portfolio-redesign ${styles.surface}`}
+        className={`portfolio-appearance portfolio-redesign professional-design ${styles.surface}`}
         data-website-theme={text(settings, "websiteTheme") || "Midnight"}
         data-accent={
           text(settings, "accent") || text(theme, "accent") || "cyan"
         }
-        data-body-font={text(settings, "bodyFont") || "Inter"}
-        data-heading-font={text(settings, "headingFont") || "Space Grotesk"}
+        data-body-font="Geist"
+        data-heading-font="Geist"
         data-font-size={text(settings, "fontSize") || "Standard"}
         data-content-width={text(settings, "contentWidth") || "Standard"}
         data-corners={text(settings, "corners") || "Soft"}
@@ -37,7 +37,7 @@ export function Appearance({
         data-reading-spacing={text(settings, "readingSpacing") || "Standard"}
         data-button-style={text(settings, "buttonStyle") || "Soft"}
         data-card-style={text(settings, "cardStyle") || "Subtle"}
-        data-background-effect={text(settings, "backgroundEffect") || "Glow"}
+        data-background-effect="None"
         data-project-columns={text(settings, "projectColumns") || "Two"}
         data-header-behavior={text(settings, "headerBehavior") || "Normal"}
         data-motion={disabled ? "off" : "on"}
@@ -50,7 +50,7 @@ export function Appearance({
         data-hero-entrance={text(animations, "heroEntrance") || "None"}
         data-page-entrance={text(animations, "pageEntrance") || "None"}
         data-entrance-speed={text(animations, "entranceSpeed") || "Standard"}
-        data-image-hover={text(animations, "imageHover") || "None"}
+        data-image-hover={text(animations, "imageHover") || "Zoom"}
         data-navigation-hover={text(animations, "navigationHover") || "Accent"}
         data-hover-distance={text(animations, "hoverDistance") || "Standard"}
         data-scroll-behavior={

@@ -1,6 +1,8 @@
 # Bakki Mahesh — Digital Craftsmanship
 
-A Next.js 16.4.3 App Router / React 19 / TypeScript portfolio with an editorial portrait hero, SCSS Modules, system-aware dark/light themes, MongoDB persistence, an authenticated CMS, optional S3-compatible media, and a real contact inbox. All profile, project, skill, timeline and configuration records are read from MongoDB. Sample content is seeded into the database, never substituted by frontend arrays.
+A Next.js 16.4.3 App Router / React 19 / TypeScript portfolio with a portrait focused hero, Geist typography, Phosphor icons, project previews, SCSS Modules, system-aware dark/light themes, MongoDB persistence, an authenticated CMS, optional S3-compatible media, and a real contact inbox. All profile, project, skill, timeline and configuration records are read from MongoDB. Sample content is seeded into the database, never substituted by frontend arrays.
+
+See [the professional redesign and verification record](docs/PROFESSIONAL-REDESIGN.md) for the latest public design changes and validation.
 
 See [the redesign audit, validation and release record](docs/DIGITAL-CRAFTSMANSHIP.md) for the current design and measured results.
 

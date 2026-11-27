@@ -1,15 +1,17 @@
 import Image from "next/image";
 import {
-  ArrowDown,
-  ArrowUpRight,
-  Github,
-  Linkedin,
+  GithubLogo,
+  LinkedinLogo,
   MapPin,
-} from "lucide-react";
-import { type Entry, text } from "@/lib/entry-data";
+  Code,
+  Cloud,
+  DownloadSimple,
+} from "@phosphor-icons/react/ssr";
+import { type Entry, text, list } from "@/lib/entry-data";
 import { uniqueProjects } from "@/lib/project-presentation";
 import portrait from "../../../public/images/maheshmain.png";
 import styles from "./craft-hero.module.scss";
+
 export function CraftHero({
   entries,
   resume,
@@ -17,62 +19,60 @@ export function CraftHero({
   entries: Entry[];
   resume: boolean;
 }) {
-  const one = (kind: string) => entries.find((e) => e.kind === kind)?.data;
-  const profile = one("profile"),
-    home = one("homepage");
+  const profile = entries.find((e) => e.kind === "profile")?.data;
   const name = text(profile, "name") || "Bakki Mahesh";
-  const words = name.trim().split(/\s+/);
+  const projects = uniqueProjects(entries.filter((e) => e.kind === "project"));
+  const technologies = [
+    ...new Set(entries.filter((e) => e.kind === "skill").map((e) => e.title)),
+  ];
+  const stack = technologies.length
+    ? technologies.slice(0, 6)
+    : [...new Set(projects.flatMap((p) => list(p.data, "technologies")))].slice(
+        0,
+        6,
+      );
   return (
     <section className={`shell ${styles.hero}`} aria-labelledby="hero-title">
-      <div className={styles.edition}>
-        <span>INDEPENDENT THINKING. THOUGHTFUL BUILDING.</span>
-        <span>
-          <i />
+      <div className={styles.copy}>
+        <p className={`caption-1 ${styles.availability}`}>
+          <span />
           {text(profile, "availabilityStatus") ||
             text(profile, "availability") ||
-            "Let’s connect"}
-        </span>
-      </div>
-      <div className={styles.copy}>
-        <p className={styles.eyebrow}>
-          A DEVELOPER. A BUILDER. A CURIOUS MIND.
+            "Open to a conversation"}
         </p>
-        <h1 id="hero-title">
-          {words.slice(0, -1).join(" ")}{" "}
-          <span>
-            {words.at(-1)}
-            <b aria-hidden="true">.</b>
-          </span>
+        <p className={`title-2 ${styles.introduction}`}>Hello, I’m {name}.</p>
+        <h1 className="heading-1" id="hero-title">
+          Thoughtful interfaces.
+          <br />
+          Purposeful
+          <br className={styles.desktopBreak} /> engineering.
         </h1>
-        <p className={styles.role}>
-          {text(profile, "role") || "Web Developer & Aspiring Cloud Engineer"}
+        <p className={`title-2 ${styles.role}`}>
+          {text(profile, "role") || "Web developer & aspiring cloud engineer"}
         </p>
-        <p className={styles.statement}>
-          {text(home, "heroHeadline") ||
-            "Building digital experiences, from interface to infrastructure."}
-        </p>
-        <p className={styles.intro}>
-          {text(home, "heroDescription") ||
-            "I build thoughtful web experiences and explore cloud engineering, AI, and automation."}
+        <p className={`body-3 ${styles.description}`}>
+          I turn ideas into useful digital experiences, connecting thoughtful
+          design with practical software and a growing curiosity for the cloud.
         </p>
         <div className={styles.actions}>
-          <a className={styles.primary} href="#projects">
-            {text(home, "primaryCta") || "Explore my work"}
-            <ArrowUpRight size={18} />
+          <a className="button button-md" href="#contact">
+            Let’s talk
           </a>
-          <a className={styles.secondary} href="#contact">
-            Let’s connect
-            <ArrowUpRight size={17} />
+          <a className={`button-md ${styles.workLink}`} href="#projects">
+            Explore my work<span aria-hidden="true">↓</span>
           </a>
         </div>
-        <div className={styles.links}>
+        <div className={styles.socials}>
           {entries
             .filter(
               (e) =>
-                e.kind === "social" && ["github", "linkedin"].includes(e.slug),
+                e.kind === "social" &&
+                ["github", "linkedin"].includes(e.slug) &&
+                text(e.data, "url"),
             )
             .map((e) => (
               <a
+                className="caption-1"
                 key={e.id}
                 href={text(e.data, "url")}
                 target="_blank"
@@ -80,50 +80,32 @@ export function CraftHero({
                 aria-label={`${e.title} (opens in a new tab)`}
               >
                 {e.slug === "github" ? (
-                  <Github size={16} />
+                  <GithubLogo size={18} />
                 ) : (
-                  <Linkedin size={16} />
-                )}{" "}
+                  <LinkedinLogo size={18} />
+                )}
                 {e.title}
               </a>
             ))}
-          <a href={resume ? "/api/resume" : "/pages/resume"}>
+          <a
+            className="caption-1"
+            href={resume ? "/api/resume" : "/pages/resume"}
+          >
+            <DownloadSimple size={18} />
             {resume ? "Download résumé" : "View résumé"}
-            <ArrowUpRight size={14} />
-          </a>
-          <a href="/overview">
-            Quick profile overview <ArrowUpRight size={14} />
-          </a>
-        </div>
-        <div className={styles.signals} aria-label="Explore the portfolio">
-          <a href="/projects">
-            <strong>
-              {String(
-                uniqueProjects(entries.filter((e) => e.kind === "project"))
-                  .length,
-              ).padStart(2, "0")}
-            </strong>
-            <span>
-              Published projects <ArrowUpRight size={13} />
-            </span>
-          </a>
-          <a href="/pages/about">
-            <strong>01</strong>
-            <span>
-              The person behind them <ArrowUpRight size={13} />
-            </span>
           </a>
         </div>
       </div>
-      <aside className={styles.visual} aria-label={`${name} — profile`}>
-        <div className={styles.frameLabel}>
-          <span>THE PERSON BEHIND THE WORK</span>
-          <span aria-hidden="true">↗</span>
-        </div>
-        <div className={styles.portrait}>
-          <span className={styles.watermark} aria-hidden="true">
-            BM
-          </span>
+      <aside
+        className={styles.visual}
+        aria-label={`${name}, the person behind the work`}
+      >
+        <div className={styles.portraitFrame}>
+          <div className={styles.portraitBackdrop} aria-hidden="true" />
+          <div className={styles.frameHeading}>
+            <span className="caption-3">Design. Develop. Discover.</span>
+            <span className="caption-4">Based in India</span>
+          </div>
           <Image
             src={
               text(profile, "heroPortrait")
@@ -132,36 +114,56 @@ export function CraftHero({
             }
             alt={`${name}, web developer and aspiring cloud engineer`}
             fill
-            sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 600px"
+            sizes="(max-width: 760px) 92vw, 45vw"
             preload
             unoptimized={!!text(profile, "heroPortrait")}
           />
-          <div className={styles.portraitCaption}>
-            <span>
-              DESIGN WITH INTENT.
-              <br />
-              BUILD WITH CURIOSITY.
+          <div className={styles.nameplate}>
+            <span className="heading-5">{name}</span>
+            <span className="caption-1">
+              <MapPin size={14} />
+              {text(profile, "location") || "Hyderabad, India"}
             </span>
-            <strong>{name}</strong>
           </div>
         </div>
-        <div className={styles.profileFoot}>
-          <span>
-            <MapPin size={14} />
-            {text(profile, "location") || "Hyderabad, India"}
+        <div className={`${styles.floatingNote} ${styles.codeNote}`}>
+          <Code size={24} weight="duotone" />
+          <span className="caption-3">
+            Built with intent
+            <span className="caption-2">From idea to interface</span>
           </span>
-          <a href="#about">
-            More about me
-            <ArrowUpRight size={15} />
-          </a>
+        </div>
+        <div className={`${styles.floatingNote} ${styles.cloudNote}`}>
+          <Cloud size={24} weight="duotone" />
+          <span className="caption-3">
+            Always exploring<span className="caption-2">Cloud & beyond</span>
+          </span>
         </div>
       </aside>
       <div className={styles.bottom}>
-        <a href="#projects">
-          <ArrowDown size={16} /> Discover the work
-        </a>
-        <span>INTERFACES / SOFTWARE / CLOUD / AI</span>
-        <span>PORTFOLIO / {new Date().getFullYear()}</span>
+        <div className={styles.proof}>
+          <span className="heading-5">
+            {projects.length ? String(projects.length).padStart(2, "0") : "↳"}
+          </span>
+          <span className="caption-2">
+            {projects.length
+              ? "projects in the portfolio"
+              : "Explore the portfolio"}
+            <a className="caption-3" href="/projects">
+              Real ideas. Working products.
+            </a>
+          </span>
+        </div>
+        <div className={styles.stack}>
+          <span className="caption-4">My everyday toolkit</span>
+          <div>
+            {stack.map((item) => (
+              <span className="title-4" key={item}>
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

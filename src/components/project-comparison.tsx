@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, Link as LinkIcon, Search } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Link as LinkIcon,
+  Search,
+} from "@/components/icons";
 import {
   parseProjectSelection,
   type CompareProject,

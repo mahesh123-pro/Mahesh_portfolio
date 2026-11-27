@@ -1,44 +1,16 @@
-@use "../../styles/foundation" as f;
 .gallery.gallery {
-  :global(.gallery-summary) > label { color: var(--text); min-width: 160px; }
-  :global(.gallery-summary) select { color: var(--text); background: var(--panel); border: 1px solid var(--line); min-height: 44px; }
-  :global(.gallery-toolbar) {
-    padding: 0 0 20px;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    align-items: center;
-  }
-  :global(.filter-tabs) {
-    gap: 6px;
-    button {
-      font-size: 11px;
-      min-height: 40px;
-      border-radius: 5px;
-    }
-  }
-  :global(.search-box) {
-    border-radius: 5px;
-    background: var(--panel);
-    height: 42px;
-  }
-  :global(.gallery-summary) {
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-bottom: 20px;
-    @include f.label;
-  }
   :global(.project-grid) {
-    gap: 32px 24px;
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
   }
-  :global(.project-reveal):first-child {
-    grid-column: 1/-1;
+  :global(.project-reveal) {
+    min-width: 0;
   }
   :global(.project-entry) {
     border: 0;
-    border-radius: 0;
     background: none;
+    border-radius: 0;
     box-shadow: none;
     overflow: visible;
     &::before,
@@ -49,8 +21,10 @@
   :global(.project-card) {
     display: flex;
     flex-direction: column;
-    background: none;
+    color: var(--text);
+    text-decoration: none;
     border: 0;
+    background: transparent;
     border-radius: 0;
     box-shadow: none;
     transform: none !important;
@@ -59,145 +33,263 @@
       display: none;
     }
   }
-  :global(.project-window-bar) {
-    display: none;
-  }
-  :global(.project-art) {
-    aspect-ratio: 1.7;
-    margin: 0;
-    border-radius: 8px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    img {
-      object-fit: cover;
-      object-position: top;
-      transition: transform 450ms var(--ease-craft);
-    }
-  }
+  :global(.project-window-bar),
   :global(.project-index) {
     display: none;
   }
-  :global(.project-copy) {
-    padding: 24px 0 12px;
-    h3 {
-      font-size: 28px;
-      line-height: 1.2;
-      letter-spacing: -0.045em;
-      margin: 14px 0 12px;
+  :global(.project-art) {
+    position: relative;
+    aspect-ratio: 1.6;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--elevated);
+    overflow: hidden;
+    isolation: isolate;
+    img {
+      object-fit: cover;
+      object-position: top;
+      transition:
+        transform 700ms var(--ease-craft),
+        opacity 300ms var(--ease-craft);
     }
-    p {
-      font-size: 14px;
-      line-height: 1.8;
-      max-width: 60ch;
-      margin-bottom: 18px;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid #ffffff0a;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+  :global(.project-open) {
+    position: absolute;
+    top: auto;
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    height: auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #181818;
+    transform: translateY(8px);
+    opacity: 0;
+    transition:
+      transform 500ms var(--ease-craft),
+      opacity 300ms var(--ease-craft);
+  }
+  :global(.featured-tag) {
+    position: absolute;
+    inset: 16px auto auto 16px;
+    padding: 8px 12px;
+    border: 1px solid #ffffff26;
+    border-radius: 8px;
+    background: #181818e6;
+    color: #f5f5ef;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    backdrop-filter: blur(12px);
+  }
+  :global(.project-copy) {
+    padding: 24px 0 0;
+    h3 {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      margin: 12px 0;
+    }
+    > p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      max-width: 54ch;
     }
   }
   :global(.project-meta) {
-    @include f.label;
-    font-size: 9px;
-    gap: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    > span:last-child {
+      font-size: 0.75rem;
+      line-height: 1rem;
+      color: var(--muted);
+    }
   }
   :global(.project-entry-actions) {
+    display: flex;
     flex-wrap: wrap;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-  }
-  :global(.featured-tag) {
-    border-radius: 4px;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    :global(.button) {
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      padding-block: 8px;
+      &:hover {
+        color: var(--text);
+      }
+    }
   }
   :global(.project-reveal):first-child {
+    grid-column: 1/-1;
+    :global(.project-entry) {
+      background: var(--panel);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+    }
     :global(.project-card) {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 40px;
       align-items: center;
     }
-    :global(.project-copy) {
-      padding: 16px 0;
-      h3 {
-        font-size: clamp(30px, 3.4vw, 44px);
-      }
-    }
     :global(.project-art) {
-      aspect-ratio: 1.38;
-    }
-    :global(.project-entry-actions) {
-      margin-top: 22px;
-    }
-  }
-  :global(.project-grid)[data-view="list"] {
-    grid-template-columns: 1fr;
-    :global(.project-card) {
-      display: grid;
-      grid-template-columns: 0.8fr 1.2fr;
-      gap: 32px;
-      align-items: center;
-    }
-    :global(.project-art) {
-      aspect-ratio: 1.6;
+      aspect-ratio: 1.5;
+      border-radius: 8px;
     }
     :global(.project-copy) {
-      padding: 16px 0;
-    }
-    :global(.project-entry-actions) {
-      margin-top: 20px;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.project-entry):hover :global(.project-art) img {
-      transform: scale(1.025);
-    }
-  }
-  @media (max-width: 760px) {
-    :global(.gallery-toolbar) {
-      align-items: stretch;
-      gap: 16px;
-    }
-    :global(.search-box) {
-      width: 100%;
-    }
-    :global(.project-grid) {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    :global(.project-reveal):first-child :global(.project-card),
-    :global(.project-grid)[data-view="list"] :global(.project-card) {
-      display: flex;
-      gap: 0;
-    }
-    :global(.project-reveal):first-child :global(.project-art) {
-      aspect-ratio: 1.6;
-    }
-    :global(.project-reveal):first-child :global(.project-entry-actions) {
-      margin-top: 0;
-    }
-    :global(.project-copy) {
-      padding-top: 22px;
+      padding: 16px 16px 16px 0;
       h3 {
-        font-size: 28px;
+        font-size: 2.25rem;
+        line-height: 2.5rem;
       }
     }
     :global(.project-meta) {
       flex-wrap: wrap;
-      font-size: 8px;
+      justify-content: flex-start;
+    }
+    :global(.project-entry-actions) {
+      margin-top: 24px;
+    }
+  }
+  :global(.project-card):hover :global(.project-open),
+  :global(.project-card):focus-visible :global(.project-open) {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  :global(.project-card):hover :global(.project-art) img {
+    transform: scale(1.045) translateY(-4px);
+  }
+  :global(.project-grid)[data-view="list"] {
+    grid-template-columns: 1fr;
+    :global(.project-reveal) {
+      grid-column: 1;
+    }
+    :global(.project-card) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+  }
+  :global(.project-load-more) {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+  :global(.view-toggle) {
+    display: flex;
+    gap: 4px;
+    button {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+    }
+    button[aria-pressed="true"] {
+      background: var(--elevated);
+      color: var(--text);
+    }
+  }
+  @media (max-width: 760px) {
+    :global(.project-grid) {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    :global(.project-reveal):first-child {
+      :global(.project-entry) {
+        padding: 16px;
+        border-radius: 24px;
+      }
+      :global(.project-card) {
+        display: flex;
+        gap: 0;
+      }
+      :global(.project-art) {
+        border-radius: 8px;
+      }
+      :global(.project-copy) {
+        padding: 24px 0 0;
+        h3 {
+          font-size: 1.875rem;
+          line-height: 2.25rem;
+        }
+      }
+    }
+    :global(.project-grid)[data-view="list"] :global(.project-card) {
+      display: flex;
+      gap: 0;
+    }
+    :global(.project-meta) {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    :global(.project-open) {
+      opacity: 1;
+      transform: none;
+      padding: 8px 12px;
+    }
+    :global(.project-entry-actions) {
+      gap: 12px;
     }
   }
 }
-
+@media (hover: none) {
+  .gallery.gallery :global(.project-open) {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery.gallery :global(.project-card):hover :global(.project-art) img {
+    transform: none;
+  }
+}
 :global([data-motion="off"]) .gallery :global(.project-art) img {
   transform: none !important;
   transition: none;
 }
-
-:global([data-project-columns="One"]) .gallery :global(.project-grid) {
-  grid-template-columns: 1fr;
-}
-@media (min-width: 1100px) {
-  :global([data-project-columns="Three"]) .gallery :global(.project-grid) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-:global([data-image-hover="None"]) .gallery :global(.project-art) img {
-  transform: none !important;
+:global(html[data-color-scheme="light"]) .gallery :global(.project-open) {
+  color: #fff;
 }

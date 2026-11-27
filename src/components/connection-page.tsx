@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/icons";
 import { publicContent } from "@/lib/content";
 import { text } from "@/lib/entry-data";
 import { PublicFrame } from "./public-frame";

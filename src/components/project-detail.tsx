@@ -9,7 +9,7 @@ import {
   Smartphone,
   Github,
   ExternalLink,
-} from "lucide-react";
+} from "@/components/icons";
 import { text, list, type Entry } from "@/lib/entry-data";
 import { projectImage } from "@/lib/project-presentation";
 import { SaveProject, ShareProject } from "./project-tools";
@@ -30,8 +30,8 @@ export function ProjectDetail({
   const back = preview
     ? "/admin/preview#projects"
     : workType === "Personal"
-      ? "/#personal-projects"
-      : "/#client-projects";
+      ? "/personal-projects"
+      : "/client-work";
   const features = list(data, "features"),
     stack = list(data, "technologies");
   const date = text(data, "checkedAt");

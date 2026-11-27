@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Search, ArrowUpRight, BookOpen, Clock } from "lucide-react";
+import { Search, ArrowUpRight, BookOpen, Clock } from "@/components/icons";
 import Image from "next/image";
 import { Reveal } from "./motion-system";
 import { readingMinutes } from "@/lib/writing";

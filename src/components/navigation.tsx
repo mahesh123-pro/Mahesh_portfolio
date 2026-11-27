@@ -1,29 +1,21 @@
 "use client";
-import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
-import { ThemeToggle } from "./theme-toggle";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import styles from "./navigation/navigation.module.scss";
+import { CaretDown } from "@phosphor-icons/react";
+import { ThemeToggle } from "./theme-toggle";
 import { SiteSearch } from "./site-search";
 import type { SearchItem } from "@/lib/search-index";
+import styles from "./navigation/navigation.module.scss";
 type NavLink = { title: string; href: string };
-const sectionNames: Record<string, string> = {
-  projects: "Work",
-  about: "About",
-  "my-skills": "Skills",
-  skills: "Skills",
-  experience: "Journey",
-  writing: "Writing",
-  contact: "Contact",
-};
-function keyFor(link: NavLink) {
-  return link.href.split(/[#/]/).filter(Boolean).at(-1) || "";
-}
+const destinations = [
+  { title: "Work", key: "projects", fallback: "/projects" },
+  { title: "About", key: "about", fallback: "/pages/about" },
+  { title: "Skills", key: "skills", fallback: "/stack" },
+];
 export function Navigation({
   name,
   links,
-  subtitle = "WEB DEVELOPER & ASPIRING CLOUD ENGINEER",
-  contactLabel = "Let’s connect",
+  contactLabel = "Let’s talk",
   searchItems = [],
 }: {
   name: string;
@@ -32,38 +24,34 @@ export function Navigation({
   contactLabel?: string;
   searchItems?: SearchItem[];
 }) {
-  const [open, setOpen] = useState(false),
-    [explore, setExplore] = useState(false),
-    [active, setActive] = useState("");
-  const headerRef = useRef<HTMLElement>(null),
-    toggleRef = useRef<HTMLButtonElement>(null),
-    exploreRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const priority = [
-    "projects",
-    "about",
-    "skills",
-    "my-skills",
-    "experience",
-    "writing",
-  ];
-  const primary = links
-    .filter(
-      (l) =>
-        priority.includes(keyFor(l)) &&
-        !["/projects", "/writing"].includes(l.href),
-    )
-    .sort((a, b) => priority.indexOf(keyFor(a)) - priority.indexOf(keyFor(b)));
+  const [open, setOpen] = useState(false);
+  const [explore, setExplore] = useState(false);
+  const [active, setActive] = useState("");
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
+  const primary = destinations.map((item) => ({
+    title: item.title,
+    href:
+      links.find(
+        (link) => link.href.split(/[#/]/).filter(Boolean).at(-1) === item.key,
+      )?.href || item.fallback,
+  }));
   const secondary = links.filter(
-    (l) => !primary.includes(l) && !["contact", "resume"].includes(keyFor(l)),
+    (link) =>
+      !primary.some((item) => item.href === link.href) &&
+      !link.href.endsWith("#contact") &&
+      !link.href.endsWith("/contact"),
   );
   const contact =
-    links.find((l) => keyFor(l) === "contact")?.href || "/#contact";
+    links.find((link) => /[#/]contact$/.test(link.href))?.href ||
+    "/pages/contact";
+  const close = () => {
+    setOpen(false);
+    setExplore(false);
+  };
   useEffect(() => {
-    const targets = links
-      .filter((l) => l.href.startsWith("#"))
-      .map((l) => document.getElementById(l.href.slice(1)))
-      .filter((el): el is HTMLElement => !!el);
     const observer = new IntersectionObserver(
       (items) => {
         for (const item of items)
@@ -71,25 +59,31 @@ export function Navigation({
       },
       { rootMargin: "-15% 0px -65% 0px" },
     );
-    targets.forEach((el) => observer.observe(el));
+    links
+      .filter((link) => link.href.startsWith("#"))
+      .forEach((link) => {
+        const element = document.getElementById(link.href.slice(1));
+        if (element) observer.observe(element);
+      });
     return () => observer.disconnect();
   }, [links]);
   useEffect(() => {
     if (!open && !explore) return;
-    const onKey = (event: KeyboardEvent) => {
+    const previousOverflow = document.body.style.overflow;
+    if (open) document.body.style.overflow = "hidden";
+    const keydown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
-        setExplore(false);
-        (open ? toggleRef : exploreRef).current?.focus();
+        close();
+        (open ? toggle : more).current?.focus();
       }
       if (event.key === "Tab" && open) {
-        const nodes = Array.from(
-          headerRef.current?.querySelectorAll<HTMLElement>(
-            "a[href],button:not([disabled])",
+        const items = Array.from(
+          header.current?.querySelectorAll<HTMLElement>(
+            "a[href],button:not([disabled]),input:not([disabled])",
           ) || [],
-        ).filter((el) => el.getClientRects().length);
-        const first = nodes[0],
-          last = nodes.at(-1);
+        ).filter((item) => item.getClientRects().length);
+        const first = items[0],
+          last = items.at(-1);
         if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last?.focus();
@@ -100,43 +94,117 @@ export function Navigation({
       }
     };
     const outside = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-        setExplore(false);
-      }
+      if (!header.current?.contains(event.target as Node)) setExplore(false);
     };
-    document.addEventListener("keydown", onKey);
+    const resize = () => {
+      if (window.innerWidth > 900) setOpen(false);
+    };
+    document.addEventListener("keydown", keydown);
     document.addEventListener("pointerdown", outside);
+    window.addEventListener("resize", resize);
     return () => {
-      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", keydown);
       document.removeEventListener("pointerdown", outside);
+      window.removeEventListener("resize", resize);
     };
   }, [open, explore]);
-  const close = () => {
-    setOpen(false);
-    setExplore(false);
-  };
-  const current = (link: NavLink) =>
-    link.href === pathname
+  const current = (href: string) =>
+    href === pathname ||
+    (href.endsWith("/projects") && pathname.startsWith("/projects")) ||
+    (href === "/stack" && pathname === "/pages/my-skills")
       ? ("page" as const)
-      : link.href === active
+      : href === active
         ? ("location" as const)
         : undefined;
   return (
-    <header ref={headerRef} className={styles.header} data-portfolio-header>
-      <a href="/" className={styles.brand} title={`${name} home`}>
+    <header className={styles.header} ref={header} data-portfolio-header>
+      <a
+        className={`title-3 ${styles.brand}`}
+        href="/"
+        aria-label={`${name}, home`}
+        aria-current={pathname === "/" ? "page" : undefined}
+      >
         <span className={styles.mark}>
-          BM<span aria-hidden="true">↗</span>
+          {name
+            .split(/\s+/)
+            .map((word) => word[0])
+            .slice(0, 2)
+            .join("")}
+          <b>.</b>
         </span>
-        <span>
-          {name}
-          <small>{subtitle}</small>
-        </span>
+        <span>{name}</span>
       </a>
+      <nav
+        id="portfolio-navigation"
+        className={`${styles.nav} ${open ? styles.open : ""}`}
+        aria-label="Main navigation"
+      >
+        {primary.map((link) => (
+          <a
+            className="title-4"
+            key={link.href}
+            href={link.href}
+            aria-current={current(link.href)}
+            onClick={close}
+          >
+            {link.title}
+          </a>
+        ))}
+        {secondary.length > 0 && (
+          <div className={styles.more}>
+            <button
+              className="title-4"
+              ref={more}
+              type="button"
+              aria-expanded={explore}
+              aria-controls="explore-navigation"
+              onClick={() => setExplore(!explore)}
+            >
+              Explore
+              <CaretDown
+                size={14}
+                style={{ transform: explore ? "rotate(180deg)" : undefined }}
+              />
+            </button>
+            <div
+              className={styles.dropdown}
+              id="explore-navigation"
+              hidden={!explore}
+            >
+              {secondary.map((link) => (
+                <a
+                  className="title-4"
+                  key={link.href}
+                  href={link.href}
+                  aria-current={current(link.href)}
+                  onClick={close}
+                >
+                  {link.title}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+        <a
+          className={`button button-md ${styles.mobileContact}`}
+          href={contact}
+          onClick={close}
+        >
+          Let’s talk
+        </a>
+      </nav>
+      <div className={styles.actions}>
+        <SiteSearch items={searchItems} />
+        <ThemeToggle />
+        <a className={`button-sm ${styles.contact}`} href={contact}>
+          {contactLabel === "Let’s connect" ? "Let’s talk" : contactLabel}
+        </a>
+      </div>
       <button
         type="button"
-        ref={toggleRef}
-        className={styles.mobileToggle}
+        ref={toggle}
+        className={`${styles.mobileToggle} ${open ? styles.toggled : ""}`}
         aria-label={open ? "Close navigation" : "Open navigation"}
         aria-expanded={open}
         aria-controls="portfolio-navigation"
@@ -145,71 +213,9 @@ export function Navigation({
           setExplore(false);
         }}
       >
-        {open ? <X size={21} /> : <Menu size={21} />}
+        <span />
+        <span />
       </button>
-      <nav
-        id="portfolio-navigation"
-        className={`${styles.nav} ${open ? styles.open : ""}`}
-        aria-label="Main navigation"
-      >
-        {primary.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            aria-current={current(link)}
-            onClick={close}
-          >
-            {sectionNames[keyFor(link)] || link.title}
-          </a>
-        ))}
-        {secondary.length > 0 && (
-          <div className={styles.more}>
-            <button
-              ref={exploreRef}
-              type="button"
-              aria-expanded={explore}
-              aria-controls="explore-navigation"
-              onClick={() => setExplore(!explore)}
-            >
-              More
-              <ChevronDown size={13} />
-            </button>
-            <div
-              id="explore-navigation"
-              className={styles.dropdown}
-              hidden={!explore}
-            >
-              {secondary.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  aria-current={current(link)}
-                  onClick={close}
-                >
-                  {link.title}
-                  <ArrowUpRight size={14} />
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-        <a href={contact} className={styles.mobileContact} onClick={close}>
-          Contact
-          <ArrowUpRight size={15} />
-        </a>
-      </nav>
-      <div className={styles.actions}>
-        <SiteSearch items={searchItems} />
-        <ThemeToggle />
-        <a href="/pages/resume" className={styles.resume}>
-          Résumé
-          <ArrowUpRight size={14} />
-        </a>
-        <a href={contact} className={styles.contact}>
-          {contactLabel}
-          <ArrowUpRight size={15} />
-        </a>
-      </div>
     </header>
   );
 }

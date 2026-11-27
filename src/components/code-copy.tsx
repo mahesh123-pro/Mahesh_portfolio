@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@/components/icons";
 export function CodeCopy({ code }: { code: string }) {
   const [state, setState] = useState("Copy code");
   return (

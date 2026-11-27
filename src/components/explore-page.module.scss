@@ -1,36 +1,38 @@
 .page {
-  padding-block: clamp(40px, 6vw, 80px) 80px;
+  padding-block: 80px;
 }
 .intro {
-  max-width: 850px;
+  max-width: 680px;
   margin-bottom: 48px;
-  padding-left: 24px;
-  border-left: 2px solid var(--accent);
+  padding-left: 0;
+  border: 0;
   h1 {
-    font: 500 clamp(44px, 7vw, 88px)/1.04 var(--heading-font);
+    font-family: var(--heading-font);
     letter-spacing: -0.065em;
     margin-bottom: 24px;
   }
   p {
     max-width: 62ch;
-    line-height: 1.9;
+    line-height: 1.5rem;
   }
 }
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 44px;
+  gap: 8px;
+  margin-bottom: 40px;
   a {
     border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 11px 18px;
-    font-size: 13px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    min-height: 40px;
   }
   a[aria-current],
   a:hover {
-    background: var(--soft-accent);
-    border-color: var(--accent);
+    background: var(--elevated);
+    color: var(--text);
   }
 }
 .grid {
@@ -74,7 +76,11 @@
   a:hover {
     color: var(--accent);
   }
-  p a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
 }
 .section {
   margin-block: 44px;

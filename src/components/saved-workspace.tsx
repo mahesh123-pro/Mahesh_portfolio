@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Download, Search } from "lucide-react";
+import { ArrowUpRight, Download, Search } from "@/components/icons";
 import { SaveProject, useSavedProjects } from "./project-tools";
 import styles from "./saved-workspace.module.scss";
 

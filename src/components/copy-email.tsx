@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@/components/icons";
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState(false);

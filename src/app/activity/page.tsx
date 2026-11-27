@@ -1,7 +1,7 @@
 import { publicContent } from "@/lib/content";
 import { portfolioActivity } from "@/lib/portfolio-activity";
 import { PublicFrame } from "@/components/public-frame";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/icons";
 import { siteUrl } from "@/lib/http";
 import styles from "@/components/portfolio-overview.module.scss";
 export const metadata = {

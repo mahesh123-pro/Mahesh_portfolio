@@ -8,7 +8,7 @@ import {
   Layers3,
   Cloud,
   Compass,
-} from "lucide-react";
+} from "@/components/icons";
 import { type Entry, text, list } from "@/lib/entry-data";
 import Image from "next/image";
 import { EducationContent, EducationVisual } from "./education-journey";

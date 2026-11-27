@@ -7,9 +7,13 @@ import { SiteFooter } from "./site-footer";
 import { siteNavigation } from "@/lib/site-navigation";
 import { CraftHero } from "./craft/craft-hero";
 import { visibleHomeSections } from "@/lib/public-sections";
-import { PortfolioDirectory } from "./portfolio-directory";
+import {
+  PortfolioCapabilities,
+  PortfolioProcess,
+  PortfolioQuestions,
+  PortfolioStatement,
+} from "./portfolio-story";
 import { searchIndex } from "@/lib/search-index";
-import profileHome from "./craft/profile-home.module.scss";
 export function Portfolio({
   entries,
   resume,
@@ -31,11 +35,15 @@ export function Portfolio({
     settings = one("settings"),
     animations = one("animations");
   const name = text(profile, "name") || "Your portfolio";
-  const sections = visibleHomeSections(
+  const configuredSections = visibleHomeSections(
     entries,
     list(home, "sections"),
     preview,
   );
+  const sections = configuredSections.length
+    ? configuredSections
+    : ["projects", "skills", "about", "contact"];
+  const sectionProps = { entries, resume, preview, nonce, siteKey };
   const nav = siteNavigation(entries, true);
   return (
     <Appearance settings={settings} theme={theme} animations={animations}>
@@ -58,16 +66,34 @@ export function Portfolio({
         subtitle={text(settings, "brandSubtitle") || undefined}
         contactLabel={text(settings, "contactButtonLabel") || undefined}
       />
-      <main id="top" className={`craft-home ${profileHome.home}`}>
+      <main id="top" className="craft-home professional-home">
         <CraftHero entries={entries} resume={resume} />
-        <PortfolioDirectory entries={entries} sections={sections} />
+        <PortfolioCapabilities />
         <PortfolioSections
-          entries={entries}
-          sections={sections}
-          resume={resume}
-          preview={preview}
-          nonce={nonce}
-          siteKey={siteKey}
+          {...sectionProps}
+          sections={sections.filter((section) => section === "projects")}
+        />
+        <PortfolioStatement />
+        <PortfolioSections
+          {...sectionProps}
+          sections={["skills", "about"].filter((section) =>
+            sections.includes(section),
+          )}
+        />
+        <PortfolioSections
+          {...sectionProps}
+          sections={sections.filter(
+            (section) =>
+              !["projects", "skills", "about", "contact", "approach"].includes(
+                section,
+              ),
+          )}
+        />
+        <PortfolioProcess />
+        <PortfolioQuestions entries={entries} resume={resume} />
+        <PortfolioSections
+          {...sectionProps}
+          sections={sections.filter((section) => section === "contact")}
         />
       </main>
       <SiteFooter entries={entries} resume={resume} />

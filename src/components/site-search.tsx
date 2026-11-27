@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Search, X, ArrowUpRight } from "lucide-react";
+import { Search, X, ArrowUpRight } from "@/components/icons";
 import type { SearchItem } from "@/lib/search-index";
 import styles from "./site-search.module.scss";
 export function SiteSearch({ items }: { items: SearchItem[] }) {

@@ -12,8 +12,20 @@ import {
   BrainCircuit,
   Cloud,
   Layers3,
-} from "lucide-react";
+} from "@/components/icons";
 import { Reveal } from "./motion-system";
+import {
+  Atom,
+  FileHtml,
+  FileCss,
+  GitBranch,
+  Cube,
+  TerminalWindow,
+  CodeBlock,
+  Globe,
+  Wind,
+} from "@phosphor-icons/react";
+import styles from "./skill-explorer.module.scss";
 
 export type SkillGroup = {
   id: string;
@@ -36,6 +48,21 @@ const icons = {
   "python-nlp": BrainCircuit,
   "cloud-delivery": Cloud,
 };
+function technologyIcon(title: string) {
+  const name = title.toLowerCase();
+  if (name.includes("react")) return Atom;
+  if (name.includes("html")) return FileHtml;
+  if (name === "css" || name.includes("scss")) return FileCss;
+  if (name.includes("tailwind")) return Wind;
+  if (name.includes("git")) return GitBranch;
+  if (name.includes("docker") || name.includes("three")) return Cube;
+  if (name.includes("aws") || name.includes("cloud")) return Cloud;
+  if (name.includes("mongo") || name.includes("firebase")) return Database;
+  if (name.includes("flutter")) return Smartphone;
+  if (name.includes("nginx")) return Globe;
+  if (name.includes("python") || name.includes("node")) return TerminalWindow;
+  return CodeBlock;
+}
 
 function ToolkitCard({ group, index }: { group: SkillGroup; index: number }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -44,62 +71,73 @@ function ToolkitCard({ group, index }: { group: SkillGroup; index: number }) {
   const Icon = icons[group.slug as keyof typeof icons] || Code2;
   return (
     <Reveal className="toolkit-reveal" delay={Math.min(index * 0.06, 0.3)}>
-      <article className="toolkit-card">
+      <article className="toolkit-card" data-skill-area={group.slug}>
+        <span className="toolkit-card-orbit" aria-hidden="true" />
         <div className="toolkit-card-top">
           <span className="toolkit-symbol" aria-hidden="true">
-            <Icon size={25} strokeWidth={1.6} />
+            <Icon size={28} weight="duotone" />
           </span>
-          <span className="toolkit-index">
-            {String(index + 1).padStart(2, "0")} / DISCIPLINE
-          </span>
+          <span className="toolkit-index">{group.skills.length} tools</span>
         </div>
-        <h3>{group.title}</h3>
-        <p className="toolkit-description">{group.description}</p>
+        <h3 className="heading-5">{group.title}</h3>
+        <p className="toolkit-description body-3">{group.description}</p>
         <ul className="toolkit-technologies">
-          {group.skills.map((item) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                aria-expanded={skill?.id === item.id}
-                aria-controls={detailId}
-                onClick={() =>
-                  setSelected(selected === item.id ? null : item.id)
-                }
-              >
-                <span className="toolkit-monogram" aria-hidden="true">
-                  {item.title.replace(/[^a-z0-9]/gi, "").slice(0, 2)}
-                </span>
-                <span>{item.title}</span>
-                <Plus size={13} aria-hidden="true" />
-              </button>
-            </li>
-          ))}
+          {group.skills.map((item) => {
+            const TechnologyIcon = technologyIcon(item.title);
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  aria-expanded={skill?.id === item.id}
+                  aria-controls={detailId}
+                  onClick={() =>
+                    setSelected(selected === item.id ? null : item.id)
+                  }
+                >
+                  <span className="toolkit-technology-icon" aria-hidden="true">
+                    <TechnologyIcon size={20} />
+                  </span>
+                  <span className="title-4">{item.title}</span>
+                  <Plus
+                    className="toolkit-expand-icon"
+                    size={14}
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+            );
+          })}
         </ul>
         <div id={detailId} className="toolkit-detail" aria-live="polite">
-          {skill ? (
-            <>
-              <strong>{skill.title}</strong>
-              <p>{skill.description || "Part of my working toolkit."}</p>
-              {skill.projects?.length ? (
-                <ul className="skill-evidence-links">
-                  {skill.projects.map((project) => (
-                    <li key={project.href}>
-                      <a href={project.href}>
-                        {project.title}
-                        <ArrowUpRight size={13} aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <small className="muted">
-                  Learning & exploration · no project evidence linked yet.
-                </small>
-              )}
-            </>
-          ) : (
-            <p>Select a tool to explore how I use it.</p>
-          )}
+          <div className="toolkit-detail-content" key={selected || "hint"}>
+            {skill ? (
+              <>
+                <strong>{skill.title}</strong>
+                <p>{skill.description || "Part of my working toolkit."}</p>
+                {skill.projects?.length ? (
+                  <ul className="skill-evidence-links">
+                    {skill.projects.map((project) => (
+                      <li key={project.href}>
+                        <a href={project.href}>
+                          {project.title}
+                          <ArrowUpRight size={13} aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <small className="muted">
+                    Learning & exploration · no project evidence linked yet.
+                  </small>
+                )}
+              </>
+            ) : (
+              <p>
+                Select a technology to see how I use it and explore related
+                work.
+              </p>
+            )}
+          </div>
         </div>
         <div className="toolkit-card-bottom">
           <span>
@@ -121,9 +159,11 @@ function ToolkitCard({ group, index }: { group: SkillGroup; index: number }) {
 export function SkillExplorer({
   groups,
   compact = false,
+  showAll = false,
 }: {
   groups: SkillGroup[];
   compact?: boolean;
+  showAll?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
@@ -142,11 +182,13 @@ export function SkillExplorer({
     }))
     .filter((g) => g.skills.length);
   const displayed =
-    compact && !expanded && category === "all" && !query
-      ? visible.filter((g, i) => i < 2 || g.slug === "cloud-delivery")
+    compact && !showAll && !expanded && category === "all" && !query
+      ? visible.filter((g, i) => i < 3 || g.slug === "cloud-delivery")
       : visible;
   return (
-    <div className={`toolkit-explorer${compact ? " toolkit-home" : ""}`}>
+    <div
+      className={`${styles.explorer} toolkit-explorer${compact ? " toolkit-home" : ""}`}
+    >
       <div className="toolkit-overview">
         <div className="toolkit-overview-title">
           <Layers3 size={21} aria-hidden="true" />

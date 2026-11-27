@@ -12,7 +12,7 @@ import {
   PenTool,
   Rocket,
   ShieldCheck,
-} from "lucide-react";
+} from "@/components/icons";
 import { type Entry, list, text } from "@/lib/entry-data";
 import { Reveal } from "./motion-system";
 import { EntryTimeline } from "./professional-sections";

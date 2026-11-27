@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/icons";
 import { type Entry, text } from "@/lib/entry-data";
 import styles from "./journey.module.scss";
 export function Journey({ entries }: { entries: Entry[] }) {

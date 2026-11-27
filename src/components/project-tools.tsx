@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Bookmark, Link as LinkIcon } from "lucide-react";
+import { Bookmark, Link as LinkIcon } from "@/components/icons";
 const key = "mahesh:saved-projects:v1";
 const event = "mahesh:saved-projects";
 function readSaved(): string[] {

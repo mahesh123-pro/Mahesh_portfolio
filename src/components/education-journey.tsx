@@ -4,7 +4,7 @@ import {
   Code2,
   GraduationCap,
   MoveUpRight,
-} from "lucide-react";
+} from "@/components/icons";
 import { type Entry, text } from "@/lib/entry-data";
 import { Reveal } from "./motion-system";
 

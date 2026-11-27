@@ -1,7 +1,12 @@
 import { ConnectionOptions } from "./connection-options";
 import { skillEvidence } from "@/lib/skill-evidence";
 import Image from "next/image";
-import { ArrowDownToLine, ArrowUpRight, FileText, MapPin } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  FileText,
+  MapPin,
+} from "@/components/icons";
 import { type Entry, type EntryData, text, list } from "@/lib/entry-data";
 import { Reveal } from "./motion-system";
 import { EducationJourney } from "./education-journey";
@@ -12,6 +17,7 @@ import { ProjectGallery } from "./project-gallery";
 import { DeferredContactForm } from "./deferred-contact-form";
 import aboutPortrait from "../../public/images/mahesh-about.png";
 import { uniqueProjects } from "@/lib/project-presentation";
+import { Briefcase, Code } from "@phosphor-icons/react/ssr";
 type SectionProps = {
   all: (kind: string) => Entry[];
   one: (kind: string) => Entry | undefined;
@@ -34,9 +40,7 @@ const sectionHead = (
 ) => (
   <div className="section-heading">
     <div>
-      <span className="eyebrow">
-        {number} / {text(home, section + "Label") || label}
-      </span>
+      <span className="eyebrow">{text(home, section + "Label") || label}</span>
       <h2>{text(home, section + "Heading") || title}</h2>
     </div>
     {(text(home, section + "Description") || extra) && (
@@ -134,6 +138,34 @@ export function ProjectsSection({
   section,
   preview,
 }: SectionProps) {
+  const projects = uniqueProjects(all("project"));
+  const collections = [
+    {
+      id: "client-projects",
+      title: "Client projects",
+      label: "client projects",
+      description:
+        "Websites and applications built around the needs of real businesses.",
+      href: "/client-work",
+      Icon: Briefcase,
+      projects: projects.filter((project) =>
+        ["Client", "Business"].includes(text(project.data, "workType")),
+      ),
+    },
+    {
+      id: "personal-projects",
+      title: "Personal projects",
+      label: "personal projects",
+      description:
+        "Independent products, experiments, and ideas explored through building.",
+      href: "/personal-projects",
+      Icon: Code,
+      projects: projects.filter(
+        (project) =>
+          !["Client", "Business"].includes(text(project.data, "workType")),
+      ),
+    },
+  ];
   return (
     <section id="projects" className="section shell" key={section}>
       <Reveal>
@@ -145,36 +177,60 @@ export function ProjectsSection({
           "Ideas, made real.",
           "A closer look at the things I build — and the problems they solve.",
         )}
-        <div className="project-collection" id="personal-projects">
-          <div className="project-collection-heading">
-            <span className="eyebrow">SELF-DIRECTED / EXPLORATIONS</span>
-            <h3>Personal projects</h3>
-            <p>Products, tools, and experiments built around a real idea.</p>
-          </div>
-          <ProjectGallery
-            initialLimit={3}
-            projects={uniqueProjects(all("project")).filter(
-              (p) => !["Client", "Business"].includes(text(p.data, "workType")),
-            )}
-            preview={preview}
-          />
-        </div>
-        <div className="project-collection" id="client-projects">
-          <div className="project-collection-heading">
-            <span className="eyebrow">BRANDS / DIGITAL EXPERIENCES</span>
-            <h3>Client & business projects</h3>
-            <p>
-              Business websites and brand experiences. Each case study
-              identifies its project collection.
-            </p>
-          </div>
-          <ProjectGallery
-            initialLimit={3}
-            projects={uniqueProjects(all("project")).filter((p) =>
-              ["Client", "Business"].includes(text(p.data, "workType")),
-            )}
-            preview={preview}
-          />
+        <nav
+          className="project-collection-jump"
+          aria-label="Project collections"
+        >
+          {collections.map((collection) => (
+            <a
+              className="button-sm"
+              key={collection.id}
+              href={`#${collection.id}`}
+            >
+              <collection.Icon size={18} aria-hidden="true" />
+              {collection.title}
+              <span className="caption-3">{collection.projects.length}</span>
+            </a>
+          ))}
+        </nav>
+        {collections.map((collection) => (
+          <section
+            className="project-collection project-collection-separated"
+            id={collection.id}
+            key={collection.id}
+            aria-labelledby={`${collection.id}-title`}
+          >
+            <Reveal>
+              <div className="project-collection-heading">
+                <div className="project-collection-intro">
+                  <span className="project-collection-icon" aria-hidden="true">
+                    <collection.Icon size={24} weight="duotone" />
+                  </span>
+                  <div>
+                    <h3 className="heading-4" id={`${collection.id}-title`}>
+                      {collection.title}
+                    </h3>
+                    <p className="body-3">{collection.description}</p>
+                  </div>
+                </div>
+                <a className="section-link" href={collection.href}>
+                  View all {collection.label}
+                </a>
+              </div>
+              <ProjectGallery
+                compact
+                collectionLabel={collection.label}
+                initialLimit={3}
+                projects={collection.projects}
+                preview={preview}
+              />
+            </Reveal>
+          </section>
+        ))}
+        <div className="project-archive-link">
+          <a className="section-link" href="/projects">
+            Explore the complete project archive
+          </a>
         </div>
       </Reveal>
     </section>
@@ -193,6 +249,7 @@ export function SkillsSection({ all, one, number, section }: SectionProps) {
         )}
         <SkillExplorer
           compact
+          showAll
           groups={all("skillCategory").map((c) => ({
             id: c.id,
             slug: c.slug,
@@ -399,7 +456,7 @@ export function ContactSection({
       <Reveal>
         <div className="contact-grid">
           <div>
-            <span className="eyebrow">{number} / OPEN A CONVERSATION</span>
+            <span className="eyebrow">Open a conversation</span>
             <h2>
               {text(one("contact")?.data, "heading") ||
                 "Have something in mind? Let’s build it."}

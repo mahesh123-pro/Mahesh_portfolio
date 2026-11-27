@@ -19,33 +19,37 @@ export function ExplorePage({
   description: string;
   children: ReactNode;
 }) {
+  const projectPaths = [
+    "/projects",
+    "/client-work",
+    "/personal-projects",
+    "/architecture",
+  ];
+  const tabs = projectPaths.includes(path)
+    ? [
+        ["/projects", "All work"],
+        ["/client-work", "Client work"],
+        ["/personal-projects", "Personal projects"],
+        ["/architecture", "Architecture"],
+      ]
+    : [
+        ["/overview", "Overview"],
+        ["/stack", "Skills"],
+        ["/writing", "Writing"],
+        ["/explore", "Explore all pages"],
+      ];
   return (
     <PublicFrame entries={entries} resume={resume}>
       <main className={`shell ${styles.page}`}>
         <header className={styles.intro}>
           <span className="eyebrow">A CLOSER LOOK / THE PORTFOLIO</span>
-          <h1>{title}</h1>
-          <p>{description}</p>
+          <h1 className="heading-1">{title}</h1>
+          <p className="body-3">{description}</p>
         </header>
         <nav className={styles.tabs} aria-label="Explore the portfolio">
-          {[
-            ["/projects", "Project archive"],
-            ["/client-work", "Client work"],
-            ["/personal-projects", "Personal projects"],
-            ["/architecture", "Architecture"],
-            ["/writing", "Writing archive"],
-            ["/process", "Working process"],
-            ["/stack", "Technology stack"],
-            ["/learning", "Learning"],
-            ["/faq", "FAQ"],
-            ["/connect", "Connect"],
-            ["/colophon", "Behind the website"],
-            ["/services", "Services"],
-            ["/library", "Library"],
-            ["/explore", "All pages"],
-            ["/accessibility", "Accessibility"],
-          ].map(([href, label]) => (
+          {tabs.map(([href, label]) => (
             <a
+              className="title-4"
               key={href}
               href={href}
               aria-current={path === href ? "page" : undefined}

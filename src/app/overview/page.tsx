@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "@/components/icons";
 import { publicContent } from "@/lib/content";
 import { text, list } from "@/lib/entry-data";
 import { uniqueProjects } from "@/lib/project-presentation";

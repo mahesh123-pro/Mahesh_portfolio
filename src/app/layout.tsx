@@ -19,17 +19,12 @@ import "@/styles/tokens.scss";
 import "@/styles/transitions.scss";
 import "./site-refresh.css";
 import "@/styles/editorial-refresh.scss";
-const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
+import "./professional.scss";
+const geist = localFont({
+  src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+  variable: "--font-geist",
   display: "swap",
-  weight: "100 900",
-});
-const display = localFont({
-  src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
-  variable: "--font-display",
-  display: "swap",
-  weight: "300 700",
+  weight: "100 700",
 });
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -59,7 +54,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${display.variable}`}
+      className={geist.variable}
       suppressHydrationWarning
     >
       <body>
@@ -72,7 +67,9 @@ export default async function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <div id="main-content">{children}</div>
+        <div id="main-content" tabIndex={-1}>
+          {children}
+        </div>
       </body>
     </html>
   );

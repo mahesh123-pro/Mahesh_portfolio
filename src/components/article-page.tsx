@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Clock } from "@/components/icons";
 import { type Entry, text, list } from "@/lib/entry-data";
 import { readingMinutes } from "@/lib/writing";
 import { ArticleContent } from "./article-content";

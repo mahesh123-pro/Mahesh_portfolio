@@ -1,4 +1,4 @@
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight } from "@/components/icons";
 import { Reveal } from "./motion-system";
 import { type Entry, text } from "@/lib/entry-data";
 const labels: Record<string, string> = {

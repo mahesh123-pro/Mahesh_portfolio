@@ -7,7 +7,7 @@ import {
   Compass,
   Layers3,
   Rocket,
-} from "lucide-react";
+} from "@/components/icons";
 import { Reveal } from "./motion-system";
 
 export type BuildStep = { title: string; description: string };

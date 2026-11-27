@@ -2,9 +2,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useMotionPreferences } from "./motion-preferences";
 const easings = {
-  easeOut: "cubic-bezier(.2,.7,.2,1)",
-  easeInOut: "ease-in-out",
-  linear: "linear",
+  easeOut: "cubic-bezier(.22,1,.36,1)",
+  easeInOut: "cubic-bezier(.22,1,.36,1)",
+  linear: "cubic-bezier(.22,1,.36,1)",
 };
 export function Reveal({
   children,
@@ -32,7 +32,7 @@ export function Reveal({
       matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const distance = Math.min(preferences.distance, 18);
+    const distance = Math.min(preferences.distance, 32);
     const transform =
       selected === "Zoom"
         ? "scale(.98)"
@@ -50,18 +50,13 @@ export function Reveal({
             animations = [
               el.animate(
                 [
-                  { opacity: 0.85, transform },
+                  { opacity: 0, transform },
                   { opacity: 1, transform: "none" },
                 ],
                 {
                   duration:
-                    (speed === "Fast"
-                      ? 0.25
-                      : speed === "Slow"
-                        ? 0.9
-                        : speed === "Standard"
-                          ? 0.5
-                          : preferences.duration) * 1000,
+                    (speed === "Fast" ? 0.6 : speed === "Slow" ? 0.8 : 0.7) *
+                    1000,
                   delay: delay * 1000,
                   easing: easings[preferences.easing],
                 },
@@ -88,7 +83,7 @@ export function Reveal({
                 );
               });
             }
-            if (!preferences.repeat) observer.unobserve(el);
+            observer.unobserve(el);
           }
         }
       },

@@ -8,12 +8,13 @@ import {
   Compass,
   Heart,
   FileCheck2,
-} from "lucide-react";
+} from "@/components/icons";
 import { type Entry, text, list } from "@/lib/entry-data";
 import { EducationJourney } from "./education-journey";
 import { Reveal } from "./motion-system";
 import { uniqueProjects } from "@/lib/project-presentation";
 import aboutPortrait from "../../public/images/mahesh-about.png";
+import { SkillsShowcase } from "./skills-showcase";
 
 export function EntryTimeline({ entries }: { entries: Entry[] }) {
   return (
@@ -106,6 +107,27 @@ export function AboutContent({
             ))}
           </div>
         </Reveal>
+      </section>
+      <section
+        className="professional-section about-skills"
+        id="about-skills"
+        aria-labelledby="about-skills-title"
+      >
+        <Reveal>
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">My skill set</span>
+              <h2 className="heading-2" id="about-skills-title">
+                The skills behind the work.
+              </h2>
+            </div>
+            <p className="body-3">
+              Explore my toolkit, select a technology, and see the projects
+              where I use it.
+            </p>
+          </div>
+        </Reveal>
+        <SkillsShowcase entries={entries} />
       </section>
       <section className="professional-section">
         <Reveal>

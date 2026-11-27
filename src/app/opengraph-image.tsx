@@ -11,19 +11,19 @@ export default function Image() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#08090d",
-        color: "#f5f7fa",
+        background: "#181818",
+        color: "#f5f5ef",
         padding: "64px",
         fontFamily: "sans-serif",
-        border: "1px solid #292d39",
+        border: "1px solid #313131",
       }}
     >
       <div
         style={{
           display: "flex",
           justifyContent: "space-between",
-          fontSize: 21,
-          color: "#a1a8b8",
+          fontSize: 20,
+          color: "#b0b0a7",
         }}
       >
         <span>BAKKI MAHESH</span>
@@ -33,22 +33,20 @@ export default function Image() {
         style={{
           display: "flex",
           flexDirection: "column",
-          fontSize: 69,
+          fontSize: 60,
           letterSpacing: "-3px",
           lineHeight: 1.08,
         }}
       >
-        <span>Building digital experiences,</span>
-        <span style={{ color: "#8b9dff" }}>from interface</span>
-        <span style={{ color: "#8b9dff" }}>to infrastructure.</span>
+        <span>Thoughtful interfaces.</span>
+        <span style={{ color: "#c4d99b" }}>Purposeful engineering.</span>
       </div>
       <div
         style={{
           display: "flex",
-          borderTop: "1px solid #292d39",
-          paddingTop: 22,
-          fontSize: 19,
-          color: "#a1a8b8",
+          paddingTop: 24,
+          fontSize: 18,
+          color: "#b0b0a7",
         }}
       >
         WEB DEVELOPER & ASPIRING CLOUD ENGINEER · maheshkumar.tech

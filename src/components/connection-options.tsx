@@ -3,7 +3,7 @@ import {
   MessageSquare,
   BriefcaseBusiness,
   CalendarDays,
-} from "lucide-react";
+} from "@/components/icons";
 import styles from "./connections.module.scss";
 export function ConnectionOptions() {
   return (

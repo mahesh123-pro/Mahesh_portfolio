@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "start-project",
       "meet",
       "privacy",
+      "terms",
       "overview",
       "activity",
       "stack",

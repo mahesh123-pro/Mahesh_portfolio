@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PageLink as Link } from "./page-link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "@/components/icons";
 import { Appearance } from "./appearance";
 import { Navigation } from "./navigation";
 import { SiteFooter } from "./site-footer";

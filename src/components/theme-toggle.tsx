@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon } from "@/components/icons";
 import { resolveColorScheme } from "@/lib/color-scheme";
 export function ThemeToggle() {
   const ref = useRef<HTMLButtonElement>(null);

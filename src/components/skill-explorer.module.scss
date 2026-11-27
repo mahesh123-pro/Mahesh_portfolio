@@ -1,0 +1,236 @@
+.explorer.explorer.explorer.explorer {
+  :global(.toolkit-reveal) {
+    min-width: 0;
+    height: 100%;
+  }
+  :global(.toolkit-card) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    transform: none;
+    transition: transform 500ms var(--ease-craft);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--accent);
+      border-radius: inherit;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms var(--ease-craft);
+    }
+    > :not(:global(.toolkit-card-orbit)) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  :global(.toolkit-card-orbit) {
+    position: absolute;
+    z-index: 0;
+    top: -64px;
+    right: -64px;
+    width: 192px;
+    aspect-ratio: 1;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.12;
+    transform: scale(0.85);
+    transition:
+      transform 500ms var(--ease-craft),
+      opacity 300ms var(--ease-craft);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1px solid var(--accent);
+      border-radius: inherit;
+    }
+  }
+  :global(.toolkit-card-top) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  :global(.toolkit-symbol) {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    background: var(--soft-accent);
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transform: none;
+    transition: transform 500ms var(--ease-craft);
+  }
+  :global(.toolkit-index) {
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  :global(.toolkit-description) {
+    margin: 0;
+    max-width: 52ch;
+  }
+  :global(.toolkit-technologies) {
+    align-content: flex-start;
+    gap: 8px;
+    margin-block: 24px;
+    li {
+      max-width: 100%;
+    }
+    button {
+      max-width: 100%;
+      gap: 8px;
+      padding: 8px 12px;
+      min-height: 48px;
+      border-radius: 8px;
+      transition: transform 500ms var(--ease-craft);
+    }
+    button > span:nth-child(2) {
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+  }
+  :global(.toolkit-technology-icon) {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--accent);
+    transition: transform 500ms var(--ease-craft);
+  }
+  :global(.toolkit-expand-icon) {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 500ms var(--ease-craft);
+  }
+  :global(.toolkit-technologies) button[aria-expanded="true"] {
+    :global(.toolkit-expand-icon) {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+  }
+  :global(.toolkit-detail) {
+    margin-top: auto;
+    min-height: 80px;
+    border: 1px solid var(--line);
+    padding: 16px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  :global(.toolkit-detail-content) {
+    > p:last-child {
+      margin-bottom: 0;
+    }
+    strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+  }
+  :global(.skill-evidence-links) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 16px 0 0;
+    list-style: none;
+    li {
+      margin: 0;
+      border: 0;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 4px 8px;
+      color: var(--text);
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 500;
+    }
+  }
+  :global(.toolkit-card-bottom) {
+    border: 0;
+    padding-top: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  :global(.toolkit-categories) button {
+    transition: transform 500ms var(--ease-craft);
+  }
+  :global(.toolkit-card):focus-within::after {
+    opacity: 0.5;
+  }
+  :global(.toolkit-card):focus-within :global(.toolkit-card-orbit) {
+    opacity: 0.3;
+  }
+  @media (max-width: 760px) {
+    :global(.toolkit-card) {
+      padding: 24px;
+    }
+    :global(.toolkit-symbol) {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global([data-motion="on"]) .explorer.explorer.explorer.explorer {
+    :global(.toolkit-card):hover {
+      transform: translateY(-8px);
+      &::after {
+        opacity: 0.5;
+      }
+      :global(.toolkit-symbol) {
+        transform: translateY(-4px) rotate(-6deg);
+      }
+      :global(.toolkit-card-orbit) {
+        transform: scale(1) rotate(12deg);
+        opacity: 0.3;
+      }
+    }
+    :global(.toolkit-technologies) button:hover {
+      transform: translateY(-4px);
+      :global(.toolkit-technology-icon) {
+        transform: rotate(-8deg) scale(1.1);
+      }
+    }
+    :global(.toolkit-categories) button:hover {
+      transform: translateY(-2px);
+    }
+    :global(.toolkit-technologies) button:active,
+    :global(.toolkit-categories) button:active {
+      transform: scale(0.98);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-motion="on"]) .explorer :global(.toolkit-detail-content) {
+    animation: skill-detail-arrive 500ms var(--ease-craft) both;
+  }
+}
+@keyframes skill-detail-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
